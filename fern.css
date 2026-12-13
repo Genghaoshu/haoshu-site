@@ -1,0 +1,129 @@
+@font-face {
+  font-family: Newsreader;
+  src: url(assets/newsreader.woff2) format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --mint: #bdf2bb;
+  --line: #baeed337;
+  --muted: #b1c9bc;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #f4faec;
+  background: #071c17;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main {
+  width: min(90%, 1370px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { height: 88px; border-bottom: 1px solid var(--line); }
+a, button {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+  font: inherit;
+  font-size: 14px;
+}
+.brand { gap: 0; font-size: 22px; letter-spacing: -.04em; font-weight: 650; }
+.brand img { margin-right: 9px; }
+.brand span, a:hover, summary:hover { color: var(--mint); }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 32vw, 440px);
+  gap: 6vw;
+  min-height: calc(100svh - 88px);
+  padding: clamp(30px, 6vh, 75px) 2vw clamp(30px, 6vh, 75px) 0;
+}
+.stage {
+  position: relative;
+  align-self: start;
+  height: clamp(515px, 100svh - 88px - 12vh, 850px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #092a22;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+canvas:active { cursor: grabbing; }
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 22px;
+  left: 26px;
+  pointer-events: none;
+  color: #cdebd5;
+  font-size: 13px;
+}
+.latin { font: 22px/1 Newsreader, Georgia, serif; color: var(--mint); margin: 0; }
+h1 { font-size: clamp(34px, 3.5vw, 53px); font-weight: 500; letter-spacing: .03em; margin: 8px 0 12px; }
+.intro, details p { color: var(--muted); line-height: 1.8; margin: 0; font-size: 15px; }
+form { display: grid; gap: 18px; margin: clamp(24px, 4vh, 42px) 0 26px; }
+label { display: grid; grid-template-columns: 1fr auto; font-size: 15px; gap: 5px; }
+output { color: var(--mint); font-variant-numeric: tabular-nums; }
+input {
+  grid-column: 1 / -1;
+  appearance: none;
+  background: linear-gradient(to right, var(--mint) var(--fill), #35534b var(--fill)) left center / 100% 3px no-repeat;
+  width: 100%;
+  margin: 0;
+  height: 24px;
+  cursor: pointer;
+}
+input::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px #bdf2bb18; }
+input::-moz-range-thumb { width: 15px; height: 15px; border: none; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px #bdf2bb18; }
+.actions { display: grid; align-items: center; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-top: 6px; }
+button, summary { cursor: pointer; }
+button {
+  border-radius: 60px;
+  border: 1px solid var(--line);
+  background: transparent;
+  min-height: 48px;
+  white-space: nowrap;
+}
+#draw { background: var(--mint); color: #123323; font-weight: 600; }
+#draw:hover { background: #dcffd8; }
+#save:hover { border-color: var(--mint); }
+button[type="reset"] { border: none; color: var(--muted); }
+button[type="reset"]:hover { color: white; }
+details { border-top: 1px solid var(--line); font-size: 14px; }
+summary { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 20px; color: var(--mint); }
+details[open] summary::after { content: "−"; }
+details p { font-size: 14px; margin-bottom: 12px; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+canvas:focus-visible { outline-offset: -5px; border-radius: inherit; }
+@media (max-width: 840px) {
+  header { height: 68px; }
+  .brand { font-size: 20px; }
+  main { display: block; padding: 20px 0 30px; width: min(90%, 580px); }
+  .stage { height: clamp(220px, 81vw, 440px); margin-bottom: 24px; border-radius: 18px; }
+  .hint { left: 14px; bottom: 12px; font-size: 12px; }
+  .latin { float: right; margin-top: 18px; font-size: 18px; }
+  h1 { font-size: 30px; margin-bottom: 8px; }
+  .intro { font-size: 14px; }
+  form { margin: 22px 0; gap: 12px; }
+  .actions { gap: 8px; }
+  button { gap: 4px; font-size: 13px; }
+}
+@media (max-width: 355px) {
+  .latin { display: none; }
+  .actions svg { display: none; }
+}

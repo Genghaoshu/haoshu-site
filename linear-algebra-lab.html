@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#071c17">
+<link rel="icon" href="assets/frond.svg">
+<title>线性变换实验室 · Haoshu</title>
+<noscript><style>.wrap .panel, #cv {display:none} .stage img {display:block;width:100%;height:auto}</style></noscript>
+<style>
+  :root {
+    --bg: #071c17;
+    --panel: #12362c;
+    --ink: #f4faec;
+    --muted: #b1c9bc;
+    --accent: #bdf2bb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    color-scheme: dark;
+  }
+  header, main { width: min(90%, 1150px); margin-inline: auto; }
+  header { display: flex; justify-content: space-between; align-items: center; height: 88px; border-bottom: 1px solid #baeed337; }
+  a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: none; color: var(--ink); }
+  .brand { font-size: 22px; letter-spacing: -.04em; font-weight: 650; }
+  .brand img { margin-right: 9px; }
+  .brand span, a:hover { color: var(--accent); }
+  h1 { font-size: clamp(28px, 3vw, 42px); font-weight: 500; letter-spacing: .02em; margin: 32px 0 10px; }
+  p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(330px, 31vw, 382px);
+    gap: clamp(20px, 4vw, 48px);
+    padding: 24px 0 42px;
+    align-items: start;
+  }
+  .stage {
+    background: radial-gradient(ellipse at 50% 42%, #19433b, #092421);
+    border: 1px solid #baeed337;
+    border-radius: 20px;
+    overflow: hidden;
+    position: sticky;
+    top: 16px;
+  }
+  canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid #baeed337;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card { background: #071c17; border-radius: 10px; padding: 12px 14px; }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+  .matrix {
+    display: grid;
+    grid-template-columns: 64px 64px;
+    gap: 6px;
+    font-family: Consolas, monospace;
+    font-size: 18px;
+  }
+  .matrix span {
+    text-align: center;
+    padding: 6px 0;
+    background: #12362c;
+    border-radius: 6px;
+  }
+  .kv { display: flex; justify-content: space-between; font-size: 14px; margin: 4px 0; }
+  .kv b { font-family: Consolas, monospace; }
+  .det-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: rgba(162,238,173,.11);
+    color: var(--accent);
+  }
+  .det-neg { background: rgba(244,63,94,.18); color: #fb7185; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  button {
+    font: inherit;
+    color: var(--ink);
+    background: #1b4236;
+    border: 1px solid #baeed337;
+    border-radius: 8px;
+    padding: 9px 8px;
+    cursor: pointer;
+    transition: transform .06s, background .15s;
+  }
+  button:hover { background: #2c5748; }
+  button:active { transform: scale(.97); }
+  button.primary { grid-column: span 2; background: var(--accent); border-color: #bdf2bb; color: #06121f; font-weight: 600; }
+  .legend { font-size: 13px; color: var(--muted); line-height: 1.9; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  button[aria-pressed="true"] { background: #235a42; border-color: var(--accent); }
+  button:disabled { opacity: .58; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 840px) {
+    header { height: 68px; }
+    .brand { font-size: 20px; }
+    main { width: min(90%, 580px); }
+    h1 { margin-top: 18px; }
+    p { font-size: 14px; }
+    .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
+    .stage { position: static; }
+    .panel { padding: 12px; gap: 10px; }
+    .options { order: -1; }
+    .presets { grid-template-columns: 1fr 1fr; }
+    button { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand"><img src="assets/frond.svg" alt="" width="30" height="33">haoshu<span>.dev</span></a>
+  <a href="index.html#projects">← &nbsp; 返回项目</a>
+</header>
+<main>
+  <h1>线性变换实验室</h1>
+  <p>拖动红、蓝两个基向量，观察平面怎样拉伸、旋转或翻转。浅绿色的点经过变换会移到深绿色的位置。</p>
+<div class="wrap">
+  <div class="stage">
+    <canvas id="cv" aria-label="线性变换坐标网格，可拖动向量或使用预设按钮改变矩阵" width="720" height="720"></canvas>
+    <noscript><img src="assets/linear-algebra-lab.webp" alt="剪切变换后的网格"><p>启用 JavaScript 后可拖动基向量。</p></noscript>
+  </div>
+  <aside class="panel">
+    <div class="card">
+      <h3>当前矩阵</h3>
+      <div class="matrix" id="matrix"><span>1</span><span>0</span><span>0</span><span>1</span></div>
+    </div>
+    <div class="card">
+      <h3>关键量</h3>
+      <div class="kv"><span>行列式（面积变化）</span><b id="det">1.00</b></div>
+      <div class="kv"><span>迹（对角线之和）</span><b id="trace">2.00</b></div>
+      <div class="kv"><span>秩</span><b id="rank">2</b></div>
+      <div class="kv"><span>特征值</span><b id="eig">λ=1, 1</b></div>
+      <div style="margin-top:8px"><span class="det-badge" id="detNote">面积变为原来的 1 倍，定向不变</span></div>
+    </div>
+    <div class="card options">
+      <h3>预设变换</h3>
+      <div class="presets">
+        <button data-p="identity">单位矩阵</button>
+        <button data-p="rot90">旋转 90°</button>
+        <button data-p="shear">剪切</button>
+        <button data-p="reflect">镜像</button>
+        <button data-p="proj">投影到 x 轴</button>
+        <button data-p="scale">放大 2 倍</button>
+        <button data-p="rot45">旋转 45°</button>
+        <button data-p="det0">面积归零</button>
+        <button class="primary" id="play">播放动画（单位矩阵 → 当前）</button>
+      </div>
+    </div>
+    <div class="card legend">
+      <div><i style="background:#ff9c89"></i>红：第 1 列（i 的去向）</div>
+      <div><i style="background:#74d9f7"></i>蓝：第 2 列（j 的去向）</div>
+      <div><i style="background:#adfa82"></i>绿：变换前的 v 与变换后的 T(v)</div>
+      <div><i style="background:#c084fc"></i>紫：特征向量方向</div>
+    </div>
+  </aside>
+</div>
+</main>
+<script>
+"use strict";
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+const W = cv.width, H = cv.height;
+const S = 102;         // 每单位像素
+const CX = W / 2, CY = H / 2;
+
+// 目标矩阵（列存储）：第 1 列 = (a,b)，第 2 列 = (c,d)
+let a = 1, b = 0, c = 0, d = 1;
+let vx = 1.2, vy = 0.8;
+let anim = null;
+const play = document.getElementById("play");
+
+function toXY(x, y) { return [CX + x * S, CY - y * S]; }
+function fromXY(px, py) { return [(px - CX) / S, (CY - py) / S]; }
+
+// 求 2x2 矩阵的特征值/特征向量（实数时）
+function eigen(a, b, c, d) {
+  const tr = a + d;
+  const det = a * d - b * c;
+  const disc = tr * tr - 4 * det;
+  if (disc < -1e-9) return { real: false, tr, det };
+  const sq = Math.sqrt(Math.max(0, disc));
+  const l1 = (tr + sq) / 2, l2 = (tr - sq) / 2;
+  const vec = (l) => {
+    let x = 0, y = 0;
+    if (Math.abs(c) > 1e-9) { x = c; y = l - a; }
+    else if (Math.abs(b) > 1e-9) { x = l - d; y = b; }
+    else if (Math.abs(l - a) < 1e-6) { x = 1; y = 0; }
+    else { x = 0; y = 1; }
+    const n = Math.hypot(x, y) || 1;
+    return [x / n, y / n];
+  };
+  return { real: true, tr, det, l1, l2, e1: vec(l1), e2: vec(l2) };
+}
+
+function rankOf(a, b, c, d) {
+  if (Math.abs(a) + Math.abs(b) + Math.abs(c) + Math.abs(d) < 1e-9) return 0;
+  return Math.abs(a * d - b * c) > 1e-6 ? 2 : 1;
+}
+
+function draw(da = a, db = b, dc = c, dd = d) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.lineWidth = 1;
+
+  // 变换后的网格
+  ctx.strokeStyle = "rgba(171,235,197,.28)";
+  ctx.beginPath();
+  for (let k = -10; k <= 10; k++) {
+    const p1 = toXY(da * k + dc * -10, db * k + dd * -10);
+    const p2 = toXY(da * k + dc * 10, db * k + dd * 10);
+    ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
+    const q1 = toXY(da * -10 + dc * k, db * -10 + dd * k);
+    const q2 = toXY(da * 10 + dc * k, db * 10 + dd * k);
+    ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]);
+  }
+  ctx.stroke();
+
+  // 原单位网格（淡）
+  ctx.strokeStyle = "rgba(151,216,188,.11)";
+  ctx.beginPath();
+  for (let k = -10; k <= 10; k++) {
+    const p1 = toXY(k, -10), p2 = toXY(k, 10);
+    ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
+    const q1 = toXY(-10, k), q2 = toXY(10, k);
+    ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]);
+  }
+  ctx.stroke();
+
+  // 坐标轴
+  ctx.strokeStyle = "rgba(226,232,240,.45)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(0, CY); ctx.lineTo(W, CY);
+  ctx.moveTo(CX, 0); ctx.lineTo(CX, H);
+  ctx.stroke();
+
+  // 单位四边形（平行四边形）
+  const o = toXY(0, 0), i = toXY(da, db), j = toXY(dc, dd), ij = toXY(da + dc, db + dd);
+  ctx.fillStyle = (da * dd - db * dc) >= 0 ? "rgba(186,254,188,.19)" : "rgba(244,63,94,.12)";
+  ctx.beginPath();
+  ctx.moveTo(o[0], o[1]); ctx.lineTo(i[0], i[1]); ctx.lineTo(ij[0], ij[1]); ctx.lineTo(j[0], j[1]);
+  ctx.closePath(); ctx.fill();
+
+  // 特征向量
+  const e = eigen(da, db, dc, dd);
+  if (e.real && Math.abs(da - dd) + Math.abs(db) + Math.abs(dc) > 1e-9) {
+    ctx.strokeStyle = "#c084fc"; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5;
+    for (const ev of [e.e1, e.e2]) {
+      ctx.beginPath();
+      const p1 = toXY(ev[0] * -12, ev[1] * -12), p2 = toXY(ev[0] * 12, ev[1] * 12);
+      ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  // 向量 v 与 T(v)
+  const vv = toXY(vx, vy), tv = toXY(da * vx + dc * vy, db * vx + dd * vy);
+  ctx.strokeStyle = "#adfa82"; ctx.lineWidth = 3; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(vv[0], vv[1]); ctx.stroke();
+  ctx.strokeStyle = "#44cf82"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(tv[0], tv[1]); ctx.stroke();
+
+  // 基向量
+  drawVector(da, db, "#ff9c89", "i");
+  drawVector(dc, dd, "#74d9f7", "j");
+
+  // 拖动手柄
+  drawHandle(da, db, "#ff9c89");
+  drawHandle(dc, dd, "#74d9f7");
+  drawHandle(vx, vy, "#adfa82");
+  drawHandle(da * vx + dc * vy, db * vx + dd * vy, "#44cf82");
+
+  updatePanel(da, db, dc, dd, e);
+}
+
+function drawVector(x, y, color, label) {
+  const p = toXY(x, y);
+  const o = toXY(0, 0);
+  ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+  ctx.fillStyle = color; ctx.font = "bold 20px Consolas";
+  const off = 19;
+  ctx.fillText(label, p[0] + off, p[1] - off);
+}
+
+function drawHandle(x, y, color) {
+  const p = toXY(x, y);
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(p[0], p[1], 11, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, Math.PI * 2); ctx.stroke();
+}
+
+function updatePanel(a, b, c, d, e) {
+  const f = (n) => (Math.abs(n) < 1e-6 ? 0 : n);
+  document.getElementById("matrix").children[0].textContent = f(a).toFixed(2);
+  document.getElementById("matrix").children[1].textContent = f(c).toFixed(2);
+  document.getElementById("matrix").children[2].textContent = f(b).toFixed(2);
+  document.getElementById("matrix").children[3].textContent = f(d).toFixed(2);
+  const det = a * d - b * c;
+  document.getElementById("det").textContent = det.toFixed(2);
+  document.getElementById("trace").textContent = (a + d).toFixed(2);
+  document.getElementById("rank").textContent = rankOf(a, b, c, d);
+  let eigTxt;
+  if (e.real) eigTxt = "λ = " + e.l1.toFixed(2) + ", " + e.l2.toFixed(2);
+  else eigTxt = "无实特征值";
+  document.getElementById("eig").textContent = eigTxt;
+  const note = document.getElementById("detNote");
+  if (Math.abs(det) < 1e-6) { note.textContent = "面积变为 0（降维了）"; note.className = "det-badge det-neg"; }
+  else if (det < 0) { note.textContent = "面积变为原来的 " + Math.abs(det).toFixed(2) + " 倍，定向翻转"; note.className = "det-badge det-neg"; }
+  else { note.textContent = "面积变为原来的 " + det.toFixed(2) + " 倍，定向不变"; note.className = "det-badge"; }
+}
+
+// Update only when parameters change. Starting a drag cancels playback.
+function refresh() {
+  cancelAnimationFrame(anim);
+  anim = null;
+  const values = [a, b, c, d];
+  for (const btn of document.querySelectorAll("[data-p]")) {
+    const selected = presets[btn.dataset.p].every((n, i) => Math.abs(n - values[i]) < 1e-8);
+    btn.setAttribute("aria-pressed", selected);
+  }
+  play.disabled = a === 1 && b === 0 && c === 0 && d === 1;
+  play.textContent = play.disabled ? "选择其他变换后可播放" : "播放动画（单位矩阵 → 当前）";
+  draw();
+}
+
+// Use a finger-sized hit area, and choose the closest point on small screens.
+let drag;
+function toCanvas(ev) {
+  const r = cv.getBoundingClientRect();
+  return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height];
+}
+cv.addEventListener("pointerdown", ev => {
+  if (!ev.isPrimary || ev.button !== 0) return;
+  if (anim) refresh();
+  const [px, py] = toCanvas(ev);
+  const points = [toXY(a, b), toXY(c, d), toXY(vx, vy)];
+  const distances = points.map(([x, y]) => Math.hypot(px - x, py - y));
+  const min = Math.min(...distances);
+  if (min > 20 * W / cv.clientWidth) return;
+  drag = { id: ev.pointerId, index: distances.indexOf(min) };
+  cv.setPointerCapture(ev.pointerId);
+});
+cv.addEventListener("pointermove", ev => {
+  if (drag?.id !== ev.pointerId) return;
+  const limit = (CX - 14) / S;
+  const p = fromXY(...toCanvas(ev)).map(n => Math.max(-limit, Math.min(limit, n)));
+  if (drag.index === 0) [a, b] = p;
+  else if (drag.index === 1) [c, d] = p;
+  else [vx, vy] = p;
+  refresh();
+});
+cv.addEventListener("lostpointercapture", () => { drag = null; });
+
+// 预设
+const presets = {
+  identity: [1,0,0,1],
+  rot90: [0,1,-1,0],
+  rot45: [Math.SQRT1_2, Math.SQRT1_2, -Math.SQRT1_2, Math.SQRT1_2],
+  shear: [1,0,1,1],
+  reflect: [-1,0,0,1],
+  proj: [1,0,0,0],
+  scale: [2,0,0,2],
+  det0: [1,2,0.5,1]
+};
+document.querySelectorAll("button[data-p]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    [a, b, c, d] = presets[btn.dataset.p];
+    refresh();
+  });
+});
+
+play.addEventListener("click", () => {
+  cancelAnimationFrame(anim);
+  const start = performance.now();
+  play.textContent = "从头播放";
+  function step(now) {
+    const t = Math.max(0, Math.min(1, (now - start) / 1200));
+    const k = t * t * (3 - 2 * t);
+    draw(1 + (a - 1) * k, b * k, c * k, 1 + (d - 1) * k);
+    if (t < 1) anim = requestAnimationFrame(step);
+    else refresh();
+  }
+  anim = requestAnimationFrame(step);
+});
+refresh();
+</script>
+</body>
+</html>

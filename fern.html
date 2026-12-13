@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071c17">
+  <title>分形蕨叶 · Haoshu</title>
+  <meta name="description" content="试着用四种变换画一片蕨叶。拖动旋转，改变弯度、羽片和点的数量，保存你自己的分形图案。">
+  <link rel="icon" href="assets/frond.svg">
+  <link rel="stylesheet" href="fern.css">
+  <noscript><style>#fern,.stage .hint,section form{display:none}main .stage{height:auto} .stage img{display:block;width:100%;height:auto}</style></noscript>
+  <script src="fern.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand"><img src="assets/frond.svg" alt="" width="30" height="33">haoshu<span>.dev</span></a>
+    <a href="index.html#projects" class="back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+      返回项目
+    </a>
+  </header>
+  <main>
+    <div class="stage">
+      <noscript><img src="assets/fern-preview.webp" alt="分形蕨叶"><p>启用 JavaScript 后可调节蕨叶参数。</p></noscript>
+      <canvas id="fern" role="slider" aria-label="旋转蕨叶，可拖动或使用方向键" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="18" tabindex="0">请启用 JavaScript 查看分形蕨叶。</canvas>
+      <div class="hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8 4 12l4 4m8-8 4 4-4 4M4 12h16"/></svg>
+        拖动旋转
+      </div>
+    </div>
+    <section>
+      <p class="latin" lang="en">Barnsley fern</p>
+      <h1>分形蕨叶</h1>
+      <p class="intro">从一个点开始，反复做四种变换。动动滑杆，看看你的蕨叶会长成什么样。</p>
+      <form id="controls">
+        <label>叶轴弯度 <output for="bend"></output>
+          <input type="range" id="bend" min="-8" max="8" step=".1" value="2.7">
+        </label>
+        <label>羽片大小 <output for="size"></output>
+          <input type="range" id="size" min="60" max="135" value="100">
+        </label>
+        <label>点的数量 <output for="count"></output>
+          <input type="range" id="count" min="1000" max="180000" step="1000" value="96000">
+        </label>
+        <div class="actions">
+          <button id="draw" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6m-6 0a8.2 8.2 0 1 1 1.2 7"/></svg>重新生长
+          </button>
+          <button id="save" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存图片
+          </button>
+          <button type="reset">还原</button>
+        </div>
+      </form>
+      <details>
+        <summary>为什么会长出蕨叶？</summary>
+        <p>每一步都从上一个点出发，随机选一种变换。85% 的机会是把图案缩小、稍稍旋转再上移，沿着叶轴继续生长。往左、往右长出小羽片的机会各是 7%，还有 1% 会把点收回到叶柄上。</p>
+        <p>小羽片和整张叶子遵循同样的规则，所以在不同尺度下能看到相似的轮廓。试试把点数拉到最少，再慢慢增加，观察空隙如何被填满。</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

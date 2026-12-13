@@ -3,450 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Haoshu | 个人主页</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 24px;
-      color: #18212f;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 15% 20%, #dff8e9, transparent 35%),
-        radial-gradient(circle at 85% 80%, #dceaff, transparent 38%),
-        #f6f8fb;
-    }
-
-    .page {
-      width: min(920px, 100%);
-      margin: 0 auto;
-      display: grid;
-      gap: 24px;
-    }
-
-    .card {
-      padding: clamp(24px, 5vw, 48px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 24px 80px rgba(21, 51, 42, 0.12);
-      backdrop-filter: blur(18px);
-    }
-
-    .topline,
-    .section-heading,
-    .action-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 7px 12px;
-      border-radius: 999px;
-      color: #176b42;
-      background: #dff7e7;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    h1 {
-      margin: 24px 0 16px;
-      font-size: clamp(42px, 9vw, 76px);
-      line-height: 1;
-      letter-spacing: -0.05em;
-    }
-
-    h1 span,
-    h2 {
-      color: #158a57;
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 26px;
-    }
-
-    h3 {
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
-
-    p {
-      color: #596374;
-      font-size: 17px;
-      line-height: 1.75;
-    }
-
-    .button,
-    button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 18px;
-      border: 0;
-      border-radius: 12px;
-      color: white;
-      background: #18212f;
-      font: inherit;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    button:hover,
-    .button:hover {
-      background: #158a57;
-    }
-
-    button:disabled {
-      cursor: wait;
-      opacity: 0.65;
-    }
-
-    .text-button {
-      min-height: auto;
-      padding: 6px 10px;
-      color: #158a57;
-      background: transparent;
-      font-size: 14px;
-    }
-
-    .text-button:hover {
-      background: #dff7e7;
-    }
-
-    .post-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .post {
-      padding: 20px;
-      border: 1px solid #e3e9ef;
-      border-radius: 16px;
-      background: white;
-    }
-
-    .post-content {
-      margin: 0;
-      color: #465263;
-      white-space: pre-wrap;
-    }
-
-    .post-time,
-    .muted {
-      color: #748092;
-      font-size: 13px;
-    }
-
-    .post-time {
-      margin-top: 14px;
-    }
-
-    .admin-panel {
-      border: 1px solid #ccebdd;
-    }
-
-    form {
-      display: grid;
-      gap: 14px;
-    }
-
-    label {
-      display: grid;
-      gap: 7px;
-      font-weight: 700;
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #ccd5df;
-      border-radius: 10px;
-      background: white;
-      color: #18212f;
-      font: inherit;
-    }
-
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    .message {
-      min-height: 24px;
-      color: #a44217;
-    }
-
-    .success {
-      color: #176b42;
-    }
-
-    footer {
-      padding: 8px 0 32px;
-      color: #748092;
-      text-align: center;
-      font-size: 14px;
-    }
-  </style>
+  <meta name="description" content="你好，我是 Haoshu。这里收录我的学习笔记和交互小项目，从线性变换到分形蕨叶，一起动手试试数学。">
+  <meta name="theme-color" content="#081e17">
+  <link rel="canonical" href="https://haoshu.dev/">
+  <meta property="og:title" content="Haoshu · 个人主页">
+  <meta property="og:description" content="在雨林里翻翻我的学习笔记，试试线性变换和分形蕨叶。">
+  <meta property="og:url" content="https://haoshu.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://haoshu.dev/assets/river.webp">
+  <title>Haoshu · 个人主页</title>
+  <link rel="icon" href="assets/frond.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/river.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.ambience,.gallery,#feedStatus,#adminToggle{display:none}</style></noscript>
+  <script defer src="forest.js"></script>
+  <script defer src="rain-audio.js"></script>
+  <script defer src="feed.js"></script>
 </head>
 <body>
-  <div class="page">
-    <section class="card">
-      <div class="topline">
-        <div class="badge">PERSONAL WEBSITE</div>
-        <button id="adminToggle" class="text-button" type="button">管理</button>
+  <a class="skip-link" href="#projects">跳到项目</a>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="intro-title">
+      <div id="scenery" class="scenery" aria-hidden="true">
+        <img src="assets/river.webp" alt="" fetchpriority="high" class="visible">
+        <img data-src="assets/morpho.webp" alt="">
+        <img data-src="assets/night.webp" alt="">
+      </div>
+      <canvas id="weather" aria-hidden="true"></canvas>
+      <header class="site-header frame">
+        <a href="#home" class="wordmark">
+          <img src="assets/frond.svg" width="34" height="38" alt="">
+          <span>haoshu<span>.dev</span></span>
+        </a>
+        <nav aria-label="主导航">
+          <a href="#home" aria-current="location">首页</a>
+          <a href="#projects">项目</a>
+          <a href="#updates">动态</a>
+        </nav>
+        <div class="ambience">
+          <button id="soundToggle" type="button" aria-label="开启雨林声" aria-pressed="false" title="开启雨林声">
+            <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span>雨林声</span>
+          </button>
+          <span id="soundStatus" role="status"></span>
+          <button id="motionToggle" class="round" type="button" aria-label="暂停动效" title="暂停动效">
+            <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
+            <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="intro shell">
+        <h1 id="intro-title">
+          <span class="greeting">你好，我是</span>
+          <span class="name" lang="en">Haoshu<span aria-hidden="true">.</span></span>
+        </h1>
+        <p>这里有我的学习笔记和小项目。<br>我喜欢把抽象的公式做成可以动手玩的实验。</p>
+        <div class="actions">
+          <a class="button" href="#projects">探索项目 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="github" href="https://github.com/Genghaoshu" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.22.69-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.74.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a11.1 11.1 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.28 5.7.41.36.78 1.06.78 2.14v3.18c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>
+            GitHub <svg aria-hidden="true"><use href="#external"/></svg>
+          </a>
+        </div>
       </div>
 
-      <h1>你好，我是 <span>Haoshu</span></h1>
-
-      <p>
-        这里是我的个人网站。我会用它记录学习过程、分享项目，
-        并逐步加入可以实时更新的内容。
-      </p>
-
-      <a class="button" href="https://github.com/Genghaoshu">我的 GitHub</a>
+      <div class="hero-foot frame">
+        <a href="#projects" class="scroll-link">
+          <svg aria-hidden="true" viewBox="0 0 20 28"><rect x="2" y="1" width="16" height="26" rx="8"/><path d="M10 7v4"/></svg>
+          向下滚动
+        </a>
+        <div class="gallery" role="group" aria-label="切换雨林场景">
+          <span class="scene-label" aria-live="polite" aria-atomic="true">
+            <span id="sceneNumber">01</span>
+            <span class="track" aria-hidden="true"></span>
+            <span id="sceneTitle">雨林晨雾</span>
+          </span>
+          <button class="round previous" aria-label="上一幅场景" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round next" aria-label="下一幅场景" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
     </section>
 
-    <section id="adminPanel" class="card admin-panel" hidden>
-      <div class="section-heading">
-        <h2>管理员发布</h2>
-        <button id="closeAdmin" class="text-button" type="button">关闭</button>
-      </div>
+    <div class="content shell">
+      <section id="projects" aria-labelledby="projects-title">
+        <p class="eyebrow" lang="en">Projects</p>
+        <h2 id="projects-title">我的项目</h2>
+        <div class="projects-grid">
+          <a href="linear-algebra-lab.html" class="project">
+            <div class="preview"><img src="assets/transform.svg" loading="lazy" alt="平面上两个基向量张成的平行四边形" width="720" height="360"></div>
+            <div class="caption">
+              <h3>线性变换实验室</h3>
+              <p>拖动两个基向量，看看矩阵如何旋转、拉伸和翻转平面，行列式又会怎样变化。</p>
+              <svg aria-hidden="true"><use href="#external"/></svg>
+            </div>
+          </a>
+          <a href="fern.html" class="project">
+            <div class="preview"><img src="assets/fern-preview.webp" loading="lazy" alt="用重复的仿射变换画出的分形蕨叶" width="720" height="360"></div>
+            <div class="caption">
+              <h3>分形蕨叶</h3>
+              <p>从一个点开始，用四种简单的变换长出一株蕨。试着调一调参数，看看叶片如何舒展。</p>
+              <svg aria-hidden="true"><use href="#external"/></svg>
+            </div>
+          </a>
+        </div>
+        <a class="source" href="https://github.com/Genghaoshu/haoshu-site" target="_blank" rel="noopener">
+          <img src="assets/frond.svg" width="28" height="32" alt="">
+          <h3>haoshu.dev</h3>
+          <p>用 GitHub Pages 搭建的个人主页，通过 Supabase 同步动态。</p>
+          <span>查看源码 <svg aria-hidden="true"><use href="#external"/></svg></span>
+        </a>
+      </section>
 
-      <form id="loginForm">
-        <label>
-          邮箱
-          <input id="email" type="email" autocomplete="username" required>
-        </label>
+      <section id="updates" aria-labelledby="updates-title">
+        <p class="eyebrow" lang="en">Updates</p>
+        <h2 id="updates-title">最近动态</h2>
+        <div class="action-row">
+          <p id="feedStatus" role="status">正在加载动态……</p>
+          <button class="text-button" type="button" id="retryFeed" hidden>重新加载</button>
+        </div>
+        <div id="postList"></div>
+        <noscript><p>启用 JavaScript 后可查看最新动态。</p></noscript>
+      </section>
+      <section id="adminPanel" class="admin-panel" aria-labelledby="adminTitle" hidden>
+        <div class="section-heading">
+          <h2 id="adminTitle">管理员发布</h2>
+          <button id="closeAdmin" class="text-button" type="button">关闭</button>
+        </div>
 
-        <label>
-          密码
-          <input id="password" type="password" autocomplete="current-password" required>
-        </label>
-
-        <button id="loginButton" type="submit">登录</button>
-        <div id="loginMessage" class="message"></div>
-      </form>
-
-      <div id="adminContent" hidden>
-        <form id="publishForm">
+        <form id="loginForm">
           <label>
-            标题
-            <input id="postTitle" type="text" maxlength="100" required>
+            邮箱
+            <input id="email" type="email" autocomplete="username" required>
           </label>
 
           <label>
-            内容
-            <textarea id="postContent" maxlength="5000" required></textarea>
+            密码
+            <input id="password" type="password" autocomplete="current-password" required>
           </label>
 
-          <div class="action-row">
-            <button id="publishButton" type="submit">立即发布</button>
-            <button id="logoutButton" class="text-button" type="button">退出登录</button>
-          </div>
-
-          <div id="publishMessage" class="message"></div>
+          <button id="loginButton" class="button" type="submit">登录</button>
+          <div id="loginMessage" class="message" role="status"></div>
         </form>
-      </div>
-    </section>
 
-    <section class="card">
-      <h2>最近动态</h2>
-      <div id="feedStatus" class="muted">正在加载……</div>
-      <div id="postList" class="post-list"></div>
-    </section>
+        <div id="adminContent" hidden>
+          <form id="publishForm">
+            <label>
+              标题
+              <input id="postTitle" type="text" maxlength="100" required>
+            </label>
 
-    <footer>© 2026 Haoshu</footer>
-  </div>
+            <label>
+              内容
+              <textarea id="postContent" maxlength="5000" required></textarea>
+            </label>
 
-  <script type="module">
-    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+            <div class="action-row">
+              <button id="publishButton" class="button" type="submit">立即发布</button>
+              <button id="logoutButton" class="text-button" type="button">退出登录</button>
+            </div>
 
-    const SUPABASE_URL = "https://rowofdeyfmwjhynyfvnk.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5BTJRWDjAio09BMs2qozAA_ATDCXSf9";
-    const ADMIN_ID = "f81f8d77-c213-4732-9777-cfa0e7fe8204";
+            <div id="publishMessage" class="message" role="status"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
 
-    const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-    const adminToggle = document.querySelector("#adminToggle");
-    const adminPanel = document.querySelector("#adminPanel");
-    const closeAdmin = document.querySelector("#closeAdmin");
-    const loginForm = document.querySelector("#loginForm");
-    const loginMessage = document.querySelector("#loginMessage");
-    const loginButton = document.querySelector("#loginButton");
-    const adminContent = document.querySelector("#adminContent");
-    const publishForm = document.querySelector("#publishForm");
-    const publishButton = document.querySelector("#publishButton");
-    const publishMessage = document.querySelector("#publishMessage");
-    const postTitle = document.querySelector("#postTitle");
-    const postContent = document.querySelector("#postContent");
-    const logoutButton = document.querySelector("#logoutButton");
-    const feedStatus = document.querySelector("#feedStatus");
-    const postList = document.querySelector("#postList");
-
-    function formatTime(value) {
-      return new Intl.DateTimeFormat("zh-CN", {
-        dateStyle: "medium",
-        timeStyle: "short"
-      }).format(new Date(value));
-    }
-
-    function renderPosts(posts) {
-      postList.replaceChildren();
-
-      if (!posts.length) {
-        feedStatus.hidden = false;
-        feedStatus.textContent = "还没有动态。";
-        return;
-      }
-
-      feedStatus.hidden = true;
-
-      for (const post of posts) {
-        const article = document.createElement("article");
-        article.className = "post";
-
-        const title = document.createElement("h3");
-        title.textContent = post.title;
-
-        const content = document.createElement("p");
-        content.className = "post-content";
-        content.textContent = post.content;
-
-        const time = document.createElement("div");
-        time.className = "post-time";
-        time.textContent = formatTime(post.created_at);
-
-        article.append(title, content, time);
-        postList.append(article);
-      }
-    }
-
-    async function loadPosts() {
-      const { data, error } = await db
-        .from("site_posts")
-        .select("id, title, content, created_at")
-        .order("created_at", { ascending: false })
-        .limit(50);
-
-      if (error) {
-        feedStatus.hidden = false;
-        feedStatus.textContent = "动态加载失败，请刷新页面。";
-        console.error(error);
-        return;
-      }
-
-      renderPosts(data);
-    }
-
-    async function syncAdminState() {
-      const { data } = await db.auth.getSession();
-      const user = data.session?.user;
-
-      if (!user) {
-        loginForm.hidden = false;
-        adminContent.hidden = true;
-        return;
-      }
-
-      loginForm.hidden = true;
-
-      if (user.id === ADMIN_ID) {
-        adminContent.hidden = false;
-        loginMessage.textContent = "";
-      } else {
-        adminContent.hidden = true;
-        loginMessage.textContent = "这个账号没有发布权限。";
-      }
-    }
-
-    adminToggle.addEventListener("click", () => {
-      adminPanel.hidden = false;
-      adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    closeAdmin.addEventListener("click", () => {
-      adminPanel.hidden = true;
-    });
-
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      loginButton.disabled = true;
-      loginMessage.textContent = "正在登录……";
-
-      const { error } = await db.auth.signInWithPassword({
-        email: document.querySelector("#email").value.trim(),
-        password: document.querySelector("#password").value
-      });
-
-      loginButton.disabled = false;
-
-      if (error) {
-        loginMessage.textContent = "登录失败：" + error.message;
-        return;
-      }
-
-      loginMessage.textContent = "";
-      await syncAdminState();
-    });
-
-    publishForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      publishButton.disabled = true;
-      publishMessage.textContent = "正在发布……";
-
-      const { error } = await db.from("site_posts").insert({
-        title: postTitle.value.trim(),
-        content: postContent.value.trim()
-      });
-
-      publishButton.disabled = false;
-
-      if (error) {
-        publishMessage.textContent = "发布失败：" + error.message;
-        console.error(error);
-        return;
-      }
-
-      publishForm.reset();
-      publishMessage.className = "message success";
-      publishMessage.textContent = "发布成功，首页已实时更新。";
-      await loadPosts();
-    });
-
-    logoutButton.addEventListener("click", async () => {
-      await db.auth.signOut();
-      publishMessage.textContent = "";
-      await syncAdminState();
-    });
-
-    db.channel("site-posts-feed")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "site_posts" },
-        () => loadPosts()
-      )
-      .subscribe();
-
-    await syncAdminState();
-    await loadPosts();
-  </script>
+  <footer class="site-footer shell">
+    <span>© 2026 Haoshu</span>
+    <button id="adminToggle" class="text-button" type="button" aria-controls="adminPanel" aria-expanded="false" disabled>管理</button>
+    <a href="#home" class="back">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <canvas id="touch" aria-hidden="true"></canvas>
 </body>
 </html>

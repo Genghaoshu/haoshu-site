@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none">
+  <defs>
+    <radialGradient id="bg" cx=".45" cy=".4" r=".72">
+      <stop stop-color="#255853"/><stop offset="1" stop-color="#0b2625"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#d6f589" stop-opacity=".32"/><stop offset="1" stop-color="#6dfff9" stop-opacity=".14"/>
+    </linearGradient>
+    <pattern id="paper" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M0 46V0H46" stroke="#b0d5bf" stroke-opacity=".3" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="grid" width="152" height="132" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.171 -.545 1 0 0)">
+      <path d="M0 132V0H152" stroke="#cdf4c1" stroke-opacity=".5" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h720v360H0z"/>
+  <g transform="translate(324 259)">
+    <path fill="url(#paper)" d="M-324-259h720v360H-324z"/>
+    <path fill="url(#grid)" d="M-324-259h720v360H-324z"/>
+    <path d="M-324 0H396M0-259V101" stroke="#c8f8e0" stroke-width="1.5" opacity=".6"/>
+    <path d="M0 0H138V-138H0Z" stroke="#d8f3f2" stroke-opacity=".65" stroke-dasharray="5 6" stroke-width="1.8"/>
+    <path d="m0 0 152-26-72-132-152 26Z" fill="url(#glass)" stroke="#edffd6" stroke-width="2"/>
+    <g stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m0 0 152-26m-17-6 17 6-14 12" stroke="#ffaf86"/>
+      <path d="m0 0-72-132m0 18v-18l15 9" stroke="#77e6ff"/>
+    </g>
+    <circle r="5" fill="#fbfff3"/>
+    <circle cx="80" cy="-158" r="5" fill="#d0f6b8"/>
+    <g font-family="Georgia,serif" font-size="28" font-style="italic">
+      <text x="169" y="-27" fill="#ffbe99">i</text>
+      <text x="-94" y="-142" fill="#95e9ff">j</text>
+    </g>
+  </g>
+</svg>
