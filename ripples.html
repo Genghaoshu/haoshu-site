@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071c17">
+  <title>雨滴干涉 · Haoshu</title>
+  <meta name="description" content="拖动两颗波源，切换同相与反相，看水波怎样增强和相消。也可以在雨林的水面上画一场雨。">
+  <link rel="canonical" href="https://haoshu.dev/ripples.html">
+  <meta property="og:image" content="https://haoshu.dev/assets/ripples-preview.webp">
+  <link rel="icon" href="assets/frond.svg">
+  <link rel="stylesheet" href="ripples.css">
+  <script src="ripples.js" defer></script>
+  <noscript><style>.interactive, .pool .interactive {display:none}main .pool{height:auto}</style></noscript>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand"><img src="assets/frond.svg" alt="" width="30" height="33">haoshu<span>.dev</span></a>
+    <a href="index.html#projects" class="back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+      返回项目
+    </a>
+  </header>
+  <main>
+    <div class="pool">
+      <noscript><img src="assets/ripples-preview.webp" alt="水面上两列圆形波纹交叠"><p>启用 JavaScript 后可以拖动波源。</p></noscript>
+      <div class="interactive" id="surface">
+        <canvas id="water" tabindex="0" role="button" aria-label="点按水面落雨，或按回车键在中央落一滴雨"></canvas>
+        <div id="pair">
+          <button class="pin" id="a" aria-label="波源 A，拖动或用方向键移动">A</button>
+          <button class="pin" id="b" aria-label="波源 B，拖动或用方向键移动">B</button>
+          <span id="mid" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="tools interactive">
+        <button id="play" aria-label="暂停" title="暂停">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14m8-14v14"/></svg>
+        </button>
+        <button id="reset" aria-label="重置实验" title="重置实验">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v6h6M4 10a8.3 8.3 0 1 1 .6 6"/></svg>
+        </button>
+      </div>
+      <div class="trace interactive" id="trace">
+        <div class="trace-label">
+          <span>两波源之间的水面</span>
+          <span id="reading">中点振幅 <output id="gain"></output></span>
+        </div>
+        <svg viewBox="0 0 500 54" preserveAspectRatio="none" aria-label="沿 A 到 B 的水面剖面，白点标记中点" role="img">
+          <path class="guide" d="M0 27H500 M250 0V54"/>
+          <path id="profile"/>
+          <circle id="dot" cx="250" cy="27" r="3.4"/>
+        </svg>
+      </div>
+      <span class="hint interactive" id="hint" hidden>按住划过水面，画出一串雨滴</span>
+    </div>
+    <section>
+      <p class="latin" lang="en">Wave interference</p>
+      <h1>雨滴干涉</h1>
+      <p class="intro" id="intro">拖动 A、B 改变波源的位置。切换到反相，看看两点正中间的水面会怎样。</p>
+      <div class="interactive">
+        <div class="switch" role="group" aria-label="玩法">
+          <button id="waves" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8q2.5-3 5 0t5 0t5 0t5 0M2 13q2.5-3 5 0t5 0t5 0t5 0M2 18q2.5-3 5 0t5 0t5 0t5 0"/></svg>
+            双波源
+          </button>
+          <button id="rain" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11.4 1.1A3.6 3.6 0 0 1 19 14M9 13l-2 5m7-5-3 8m6-5-1 3"/></svg>
+            自由落雨
+          </button>
+        </div>
+        <div class="setting" id="phase">
+          <div class="row"><span>相位差</span><output id="angle">0°</output></div>
+          <div class="choices" role="group" aria-label="两波源相位差">
+            <button data-phase="0" aria-pressed="true">同相</button>
+            <button data-phase="90" aria-pressed="false">错开 ¼ 周期</button>
+            <button data-phase="180" aria-pressed="false">反相</button>
+          </div>
+        </div>
+        <div class="setting" id="shower" hidden>
+          <div class="row"><span>雨量</span><output id="rate"></output></div>
+          <div class="choices" role="group" aria-label="自动落雨">
+            <button data-rate="0" aria-pressed="false">手动</button>
+            <button data-rate="2" aria-pressed="true">小雨</button>
+            <button data-rate="5" aria-pressed="false">阵雨</button>
+          </div>
+        </div>
+        <label class="setting">
+          <span class="row">波长 <output for="length" id="wavelength">11 cm</output></span>
+          <input id="length" type="range" min="5" max="20" step="1" value="11">
+        </label>
+        <div class="actions">
+          <button id="drop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2 4-7 8-7 12a7 7 0 1 0 14 0c0-4-5-8-7-12ZM8.6 14a3.5 3.5 0 0 0 3.4 3.5"/></svg>
+            落一滴雨
+          </button>
+          <button id="save">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            保存水纹
+          </button>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+      <details>
+        <summary>为什么中间会有一条静止的线？</summary>
+        <p>在两点连线的垂直平分线上，每个位置到 A、B 的距离都相等。两个波源同相时，波峰遇上波峰，振幅是单个波源在这里产生的两倍。</p>
+        <p>切到反相，波峰恰好遇上波谷，两列波在这条线上相互抵消。再点一下水面，额外的雨滴会短暂打破这份平静。</p>
+        <p>这里把池宽设为 100 cm。曲线画出 A 到 B 沿线的即时水位，中点振幅的倍数只比较两列持续波，不计额外的雨滴。</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
