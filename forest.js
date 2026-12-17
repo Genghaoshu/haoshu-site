@@ -12,7 +12,7 @@
   const random = (a, b) => a + Math.random() * (b - a);
   const root = document.documentElement;
   let scene = 0, target = 0, paused = prefersStill.matches, visible = true;
-  let width, height, viewHeight, pictureWidth, pictureHeight, originX, originY, photoHeight;
+  let width, height, viewWidth, viewHeight, pictureWidth, pictureHeight, originX, originY, photoHeight;
   let offsetX = 0, offsetY = 0;
   let time = 0, previous = 0, frameId;
   let drops = [], lights = [], ripples = [], sparks = [];
@@ -95,11 +95,24 @@
   function resize() {
     width = home.clientWidth;
     height = home.clientHeight;
+    viewWidth = root.clientWidth;
     viewHeight = innerHeight;
     sizeCanvas(weather, width, height);
     sizeCanvas(touch, root.clientWidth, viewHeight);
     setProjection();
     seedWeather();
+  }
+
+  // Convert the viewport point into the photograph's unrotated coordinate system.
+  function localPoint(x, y) {
+    const bounds = home.getBoundingClientRect();
+    const dx = x - bounds.left - bounds.width / 2;
+    const dy = y - bounds.top - bounds.height / 2;
+    const rotation = new DOMMatrixReadOnly(getComputedStyle(home.parentElement).transform);
+    return {
+      x: width / 2 + rotation.a * dx + rotation.b * dy,
+      y: height / 2 + rotation.c * dx + rotation.d * dy
+    };
   }
 
   function glow(ctx, x, y, radius, color) {
@@ -167,8 +180,8 @@
   }
 
   function atmosphere(dt) {
-    const x = pointer.present ? pointer.x / width - .5 : 0;
-    const y = pointer.present ? pointer.y / height - .5 : 0;
+    const x = pointer.present && pointer.custom ? pointer.local.x / width - .5 : 0;
+    const y = pointer.present && pointer.custom ? pointer.local.y / height - .5 : 0;
     const easing = 1 - Math.exp(-dt * 4);
     offsetX += (x * -Math.min(width * .023, 36) - offsetX) * easing;
     offsetY += (y * -Math.min(height * .022, 25) - offsetY) * easing;
@@ -236,8 +249,9 @@
     pointer.present = true;
     pointer.onLink = !!event.target.closest(controls);
     pointer.custom = !pointer.onLink && !!event.target.closest("#home");
+    if (pointer.custom) pointer.local = localPoint(x, y);
     root.classList.toggle("has-pointer", pointer.custom);
-    if (distance > 3 && !pointer.onLink && sparks.length < 58) {
+    if (distance > 3 && pointer.custom && sparks.length < 58) {
       sparks.push({x, y, vx: random(-12, 12), vy: random(-15, 2), size: random(.85, 2.25), age: 0});
     }
     pointer.x = x;
@@ -249,8 +263,9 @@
     if (paused || event.target.closest(controls) || event.button !== 0) return;
     const x = event.clientX, y = event.clientY;
     const inPhoto = !!event.target.closest("#home");
-    ripples.push({x, y, scroll: scrollY, inPhoto, age: 0});
+    ripples.push({x, y, scroll: scrollY, local: inPhoto ? localPoint(x, y) : null, age: 0});
     if (ripples.length > 5) ripples.shift();
+    if (!inPhoto) return requestFrame();
     for (let i = 0; i < 13; i++) {
       const angle = random(0, tau);
       const speed = random(70, 205);
@@ -286,15 +301,15 @@
         const t = (ripple.age - i * .125) / 1.12;
         if (t <= 0 || t >= 1) continue;
         const strength = (1 - t) ** 1.5;
-        const radius = 6 + Math.min(155, width * .29) * (1 - (1 - t) ** 1.6);
-        if (i === 0 && ripple.inPhoto && visible) refract(x, y + scrollY, radius, strength);
+        const radius = 6 + (ripple.local ? Math.min(118, width * .23) : 52) * (1 - (1 - t) ** 1.6);
+        if (i === 0 && ripple.local && visible) refract(ripple.local.x, ripple.local.y, radius, strength);
         touch.globalAlpha = strength * (1 - .2 * i);
         touch.beginPath();
         touch.arc(x, y, radius, 0, tau);
-        touch.strokeStyle = "#053a376b";
+        touch.strokeStyle = ripple.local ? "#053a376b" : "#153d3412";
         touch.lineWidth = 4.5;
         touch.stroke();
-        touch.strokeStyle = "#c9ffec";
+        touch.strokeStyle = ripple.local ? "#c9ffec" : "#15523d70";
         touch.lineWidth = 1.6;
         touch.stroke();
         touch.beginPath();
@@ -329,7 +344,7 @@
     const lag = 1 - Math.exp(-dt * 16);
     p.followX += (p.x - p.followX) * lag;
     p.followY += (p.y - p.followY) * lag;
-    glow(touch, p.followX, p.followY, p.onLink ? 70 : 126, p.onLink ? "#c4ffa11a" : "#cbff9936");
+    if (p.custom) glow(touch, p.followX, p.followY, 100, "#cbff9940");
     if (p.custom) {
       touch.strokeStyle = "#edffe5cd";
       touch.lineWidth = 1.1;
@@ -353,7 +368,7 @@
     previous = now;
     time += dt;
     if (visible) atmosphere(dt);
-    touch.clearRect(0, 0, width, viewHeight);
+    touch.clearRect(0, 0, viewWidth, viewHeight);
     drawRipples(dt);
     if (pointer.present) cursor(dt);
     const moving = Math.hypot(pointer.x - pointer.followX, pointer.y - pointer.followY) > .1;
@@ -376,7 +391,7 @@
       offsetX = offsetY = 0;
       scenery.style.transform = "";
       weather.clearRect(0, 0, width, height);
-      touch.clearRect(0, 0, width, viewHeight);
+      touch.clearRect(0, 0, viewWidth, viewHeight);
     } else {
       requestFrame();
     }
@@ -423,6 +438,7 @@
     requestFrame();
   }).observe(home);
   window.addEventListener("resize", resize);
+  new ResizeObserver(resize).observe(home);
   resize();
   setMotion(paused);
 })();

@@ -400,6 +400,7 @@ play.addEventListener("click", () => {
   }
   anim = requestAnimationFrame(step);
 });
+if (new URLSearchParams(location.search).get("preset") === "shear") [a, b, c, d] = presets.shear;
 refresh();
 </script>
 </body>

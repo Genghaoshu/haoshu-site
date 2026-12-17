@@ -438,5 +438,6 @@ document.addEventListener("visibilitychange", () => {
   previous = 0;
   requestDraw();
 });
+if (new URLSearchParams(location.search).get("phase") === "180") state.phase = 180;
 updateControls();
 resize();

@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="你好，我是 Haoshu。这里收录我的学习笔记和交互小项目，来试试雨滴干涉、线性变换和分形蕨叶。">
-  <meta name="theme-color" content="#081e17">
+  <meta name="theme-color" content="#f7f4e9">
   <link rel="canonical" href="https://haoshu.dev/">
-  <meta property="og:title" content="Haoshu · 个人主页">
+  <meta property="og:title" content="Haoshu · 数学草稿本">
   <meta property="og:description" content="在雨林里翻翻我的学习笔记，试试雨滴干涉、线性变换和分形蕨叶。">
   <meta property="og:url" content="https://haoshu.dev/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://haoshu.dev/assets/river.webp">
-  <title>Haoshu · 个人主页</title>
-  <link rel="icon" href="assets/frond.svg" type="image/svg+xml">
+  <title>Haoshu · 数学草稿本</title>
+  <link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
   <link rel="preload" href="assets/river.webp" as="image">
-  <link rel="stylesheet" href="styles.css">
-  <noscript><style>.ambience,.gallery,#feedStatus,#adminToggle{display:none}</style></noscript>
-  <script defer src="forest.js"></script>
+  <link rel="stylesheet" href="styles.css?v=paper">
+  <script defer src="notebook.js"></script>
+  <noscript><style>.ambience,.gallery button,.shuffle,.sketch canvas,#feedStatus,#adminToggle{display:none}</style></noscript>
+  <script defer src="forest.js?v=paper"></script>
   <script defer src="rain-audio.js"></script>
   <script defer src="feed.js"></script>
 </head>
@@ -26,110 +27,156 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   </svg>
-  <main id="main">
-    <section id="home" class="hero" aria-labelledby="intro-title">
-      <div id="scenery" class="scenery" aria-hidden="true">
-        <img src="assets/river.webp" alt="" fetchpriority="high" class="visible">
-        <img data-src="assets/morpho.webp" alt="">
-        <img data-src="assets/night.webp" alt="">
+  <header class="site-header page" id="top">
+    <a href="#top" class="wordmark">
+      <img src="assets/sprig.svg" alt="" width="37" height="42">
+      <span>haoshu.dev</span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#projects">实验</a>
+      <a href="#notes">笔记</a>
+      <a href="#updates">动态</a>
+          <a class="github" aria-label="Haoshu 的 GitHub" href="https://github.com/Genghaoshu" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.22.69-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.74.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a11.1 11.1 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.28 5.7.41.36.78 1.06.78 2.14v3.18c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="bio">
+        <h1 id="intro-title">你好，我是
+          <span class="signature">
+            <img src="assets/haoshu.svg" width="480" height="166" alt="Haoshu">
+            <svg viewBox="0 0 50 50" aria-hidden="true"><path d="M7 22Q7 17 11 4M19 28Q28 15 35 11M27 39l19-5"/></svg>
+          </span>
+        </h1>
+        <p>这里是我的数学草稿本。<br>贴在照片上的那片<a href="#lottery">蕨叶</a>，<br>只许打点，不许画线，怎么画？</p>
+        <button type="button" class="shuffle">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <g transform="rotate(-12 16 16)"><rect x="4" y="4" width="24" height="24" rx="5"/>
+            <path d="M10 10h.1M22 10h.1M16 16h.1M10 22h.1M22 22h.1" stroke-width="3.5"/></g>
+          </svg>
+          <span>随手翻一页</span>
+          <svg class="swoop" viewBox="0 0 60 26" aria-hidden="true"><path d="M2 9q29 18 54 0m-13-3 14 2-9 12"/></svg>
+        </button>
       </div>
-      <canvas id="weather" aria-hidden="true"></canvas>
-      <header class="site-header frame">
-        <a href="#home" class="wordmark">
-          <img src="assets/frond.svg" width="34" height="38" alt="">
-          <span>haoshu<span>.dev</span></span>
-        </a>
-        <nav aria-label="主导航">
-          <a href="#home" aria-current="location">首页</a>
-          <a href="#projects">项目</a>
-          <a href="#updates">动态</a>
-        </nav>
-        <div class="ambience">
+
+      <figure class="print">
+        <div class="picture" id="home">
+          <div id="scenery" class="scenery" aria-hidden="true">
+            <img src="assets/river.webp" alt="" fetchpriority="high" class="visible">
+            <img data-src="assets/morpho.webp" alt="">
+            <img data-src="assets/night.webp" alt="">
+          </div>
+          <canvas id="weather" aria-hidden="true"></canvas>
+          <div class="ambience">
           <button id="soundToggle" type="button" aria-label="开启雨林声" aria-pressed="false" title="开启雨林声">
             <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span>雨林声</span>
+            <span>听雨</span>
           </button>
           <span id="soundStatus" role="status"></span>
           <button id="motionToggle" class="round" type="button" aria-label="暂停动效" title="暂停动效">
             <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
             <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>
           </button>
+          </div>
         </div>
-      </header>
+        <figcaption>
+          <div class="gallery" role="group" aria-label="切换雨林场景">
+            <span class="scene-label" aria-live="polite" aria-atomic="true">
+              <span id="sceneNumber">01</span>
+              <span id="sceneTitle">雨林晨雾</span>
+            </span>
+            <button class="previous" aria-label="上一幅场景" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="next" aria-label="下一幅场景" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </figcaption>
+        <img class="pressed" src="assets/pressed-fern.webp" width="400" height="700" alt="">
+      </figure>
+    </section>
 
-      <div class="intro shell">
-        <h1 id="intro-title">
-          <span class="greeting">你好，我是</span>
-          <span class="name" lang="en">Haoshu<span aria-hidden="true">.</span></span>
-        </h1>
-        <p>这里有我的学习笔记和小项目。<br>我喜欢把抽象的公式做成可以动手玩的实验。</p>
-        <div class="actions">
-          <a class="button" href="#projects">探索项目 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="github" href="https://github.com/Genghaoshu" target="_blank" rel="noopener">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.22.69-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.74.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a11.1 11.1 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.28 5.7.41.36.78 1.06.78 2.14v3.18c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>
-            GitHub <svg aria-hidden="true"><use href="#external"/></svg>
-          </a>
-        </div>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-title">
+        <h2 id="projects-title">小实验</h2>
+        <span class="rule"></span>
+        <span class="marginalia">把鼠标移到图上试试</span>
       </div>
-
-      <div class="hero-foot frame">
-        <a href="#projects" class="scroll-link">
-          <svg aria-hidden="true" viewBox="0 0 20 28"><rect x="2" y="1" width="16" height="26" rx="8"/><path d="M10 7v4"/></svg>
-          向下滚动
+      <div class="experiments">
+        <a href="ripples.html" class="project">
+          <div class="sketch">
+            <img src="assets/ripples-preview.webp" width="1200" height="600" alt="两组水波相遇">
+            <canvas id="waves" aria-hidden="true" width="800" height="400"></canvas>
+          </div>
+          <h3>雨滴干涉 <svg aria-hidden="true"><use href="#external"/></svg></h3>
+          <p>两圈水波碰到一起，中间怎么反倒静了？</p>
         </a>
-        <div class="gallery" role="group" aria-label="切换雨林场景">
-          <span class="scene-label" aria-live="polite" aria-atomic="true">
-            <span id="sceneNumber">01</span>
-            <span class="track" aria-hidden="true"></span>
-            <span id="sceneTitle">雨林晨雾</span>
-          </span>
-          <button class="round previous" aria-label="上一幅场景" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="round next" aria-label="下一幅场景" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
+        <a href="linear-algebra-lab.html" class="project">
+          <div class="sketch">
+            <img src="assets/transform.svg" width="720" height="360" alt="基向量与变形后的方格">
+            <canvas id="shear" aria-hidden="true" width="800" height="400"></canvas>
+          </div>
+          <h3>线性变换实验室 <svg aria-hidden="true"><use href="#external"/></svg></h3>
+          <p>把正方形推歪一点。它的面积变了吗？</p>
+        </a>
+        <a href="fern.html" class="project">
+          <div class="sketch">
+            <img src="assets/fern-preview.webp" width="1200" height="600" alt="由散点组成的蕨叶">
+            <canvas id="fractal" aria-hidden="true" width="800" height="400"></canvas>
+          </div>
+          <h3>分形蕨叶 <svg aria-hidden="true"><use href="#external"/></svg></h3>
+          <p>每一步都靠抽签，怎么次次都长成一片蕨？</p>
+        </a>
       </div>
     </section>
 
-    <div class="content shell">
-      <section id="projects" aria-labelledby="projects-title">
-        <p class="eyebrow" lang="en">Projects</p>
-        <h2 id="projects-title">我的项目</h2>
-        <div class="projects-grid">
-          <a href="ripples.html" class="project">
-            <div class="preview"><img src="assets/ripples-preview.webp" loading="lazy" alt="两列水波交叠形成明暗相间的干涉纹" width="1200" height="600"></div>
-            <div class="caption">
-              <h3>雨滴干涉</h3>
-              <p>拖动两个波源，让波峰和波谷相遇。也可以用指尖在水面上画一场雨。</p>
-              <svg aria-hidden="true"><use href="#external"/></svg>
-            </div>
-          </a>
-          <a href="linear-algebra-lab.html" class="project">
-            <div class="preview"><img src="assets/transform.svg" loading="lazy" alt="平面上两个基向量张成的平行四边形" width="720" height="360"></div>
-            <div class="caption">
-              <h3>线性变换实验室</h3>
-              <p>拖动两个基向量，看看矩阵如何旋转、拉伸和翻转平面，行列式又会怎样变化。</p>
-              <svg aria-hidden="true"><use href="#external"/></svg>
-            </div>
-          </a>
-          <a href="fern.html" class="project">
-            <div class="preview"><img src="assets/fern-preview.webp" loading="lazy" alt="用重复的仿射变换画出的分形蕨叶" width="720" height="360"></div>
-            <div class="caption">
-              <h3>分形蕨叶</h3>
-              <p>从一个点开始，用四种简单的变换长出一株蕨。试着调一调参数，看看叶片如何舒展。</p>
-              <svg aria-hidden="true"><use href="#external"/></svg>
-            </div>
-          </a>
+    <div class="journal">
+      <section id="notes" aria-labelledby="notes-title">
+        <div class="section-title">
+          <h2 id="notes-title">草稿本</h2>
+          <span class="rule"></span>
         </div>
-        <a class="source" href="https://github.com/Genghaoshu/haoshu-site" target="_blank" rel="noopener">
-          <img src="assets/frond.svg" width="28" height="32" alt="">
-          <h3>haoshu.dev</h3>
-          <p>用 GitHub Pages 搭建的个人主页，通过 Supabase 同步动态。</p>
-          <span>查看源码 <svg aria-hidden="true"><use href="#external"/></svg></span>
-        </a>
+        <details id="half" name="notebook">
+          <summary>两列波，怎么加出一条静止的线？</summary>
+          <div class="entry">
+            <p>在「雨滴干涉」里把相位差调到 180°，看底下曲线中央的白点。两边起起伏伏，白点却像被钉在了横线上。</p>
+            <p>先把鼠标放下。想象 A 那边的水面升了 3 毫米，B 那边正好降了 3 毫米。水波传到正中间，走过的路一样长。一上一下，加起来刚好是零。</p>
+            <p>好玩的是，把 A 拖远一点，这个现象也不会消失。在纸上画出 A 和 B，把两个点对齐折一下。整条折痕上的点都离两端一样远。</p>
+            <p class="aside">在折痕上点一下，第三滴雨就能让它动了。</p>
+            <a href="ripples.html?phase=180">直接看反相的水波 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </details>
+        <details id="deck" name="notebook">
+          <summary>一摞扑克牌，和一个行列式</summary>
+          <div class="entry">
+            <p>拿一摞牌，底下那张按住不动，越往上的牌往右推得越远。从侧面看，长方形歪成了平行四边形。</p>
+            <p>把底和高都算作 1。顶边挪了多远？随便，记成 <i>t</i>。底还是 1，高也还是 1。这件事写成矩阵，长这样。</p>
+            <div class="math" aria-label="行列式，第一行一和 t，第二行零和一，结果恒为一">
+              <span class="matrix"><span>1</span><i>t</i><span>0</span><span>1</span></span>
+              <span>=　1 × 1 − 0 × <i>t</i>　=　1</span>
+            </div>
+            <p>算式里最有意思的地方是那个 0。它把 <i>t</i> 整个消掉了。这就是为什么推得再斜，面积也不变。</p>
+            <a href="linear-algebra-lab.html?preset=shear">看看剪切后的方格 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </details>
+        <details id="lottery" name="notebook">
+          <summary>如果只给蕨叶一千个点</summary>
+          <div class="entry">
+            <p>先看一千个点的版本。能认出叶柄，叶尖也有个大概的方向，但边上到处漏风。把点数慢慢往上加，小叶片才一层层冒出来。</p>
+            <p>程序手里其实只有四张签。每次抽一张，把上一个点搬到新位置，再画一个点。</p>
+            <dl class="odds">
+              <dt>85%</dt><dd>缩小一点，转个角度，往叶尖走。</dd>
+              <dt>7% + 7%</dt><dd>分别往两边分出小叶片。</dd>
+              <dt>1%</dt><dd>回到叶柄。</dd>
+            </dl>
+            <p>所以画一千次，平均只有十次会抽到最后那张签。点一下「重新生长」，留意叶柄，空隙每次都在不同的位置。</p>
+            <a href="fern.html?points=1000">从一千个点开始 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </details>
       </section>
-
       <section id="updates" aria-labelledby="updates-title">
-        <p class="eyebrow" lang="en">Updates</p>
-        <h2 id="updates-title">最近动态</h2>
+        <div class="section-title"><h2 id="updates-title">最近动态</h2><span class="rule"></span></div>
         <div class="action-row">
           <p id="feedStatus" role="status">正在加载动态……</p>
           <button class="text-button" type="button" id="retryFeed" hidden>重新加载</button>
@@ -137,6 +184,7 @@
         <div id="postList"></div>
         <noscript><p>启用 JavaScript 后可查看最新动态。</p></noscript>
       </section>
+    </div>
       <section id="adminPanel" class="admin-panel" aria-labelledby="adminTitle" hidden>
         <div class="section-heading">
           <h2 id="adminTitle">管理员发布</h2>
@@ -179,13 +227,13 @@
           </form>
         </div>
       </section>
-    </div>
   </main>
 
-  <footer class="site-footer shell">
+  <footer class="site-footer page">
     <span>© 2026 Haoshu</span>
+    <a class="source" href="https://github.com/Genghaoshu/haoshu-site" target="_blank" rel="noopener">本站源码 <svg aria-hidden="true"><use href="#external"/></svg></a>
     <button id="adminToggle" class="text-button" type="button" aria-controls="adminPanel" aria-expanded="false" disabled>管理</button>
-    <a href="#home" class="back">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#top" class="back">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
   <canvas id="touch" aria-hidden="true"></canvas>
 </body>

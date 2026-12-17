@@ -212,4 +212,7 @@ function startLab() {
   refreshControls();
 }
 
+if (new URLSearchParams(location.search).get("points") === "1000") {
+  document.getElementById("count").value = "1000";
+}
 startLab();
