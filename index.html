@@ -14,10 +14,13 @@
   <title>Haoshu · 数学草稿本</title>
   <link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
   <link rel="preload" href="assets/river.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=paper">
-  <script defer src="notebook.js"></script>
+  <link rel="stylesheet" href="styles.css?v=tilt">
+  <link rel="stylesheet" href="mist.css?v=postcard">
+  <script defer src="notebook.js?v=tilt"></script>
   <noscript><style>.ambience,.gallery button,.shuffle,.sketch canvas,#feedStatus,#adminToggle{display:none}</style></noscript>
-  <script defer src="forest.js?v=paper"></script>
+  <script defer src="forest.js?v=paper-mist"></script>
+  <script defer src="mist.js?v=postcard"></script>
+  <script defer src="postcard-ui.js?v=postcard"></script>
   <script defer src="rain-audio.js"></script>
   <script defer src="feed.js"></script>
 </head>
@@ -71,10 +74,35 @@
             <img data-src="assets/night.webp" alt="">
           </div>
           <canvas id="weather" aria-hidden="true"></canvas>
+          <canvas id="frost" width="0" height="0" aria-hidden="true" hidden></canvas>
+          <p class="mist-hint" id="mistHint" aria-hidden="true">
+            <span>按住，在雾上写个字</span>
+          </p>
           <div class="ambience">
           <button id="soundToggle" type="button" aria-label="开启雨林声" aria-pressed="false" title="开启雨林声">
             <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span>听雨</span>
+          </button>
+          <button id="mistToggle" type="button" aria-pressed="false" aria-controls="frost" aria-label="起雾，在玻璃上写字" title="起雾，在玻璃上写字"
+            data-enter-label="起雾" data-exit-label="退雾"
+            data-enter-title="起雾，在玻璃上写字" data-exit-title="退雾，回到原图"
+            data-canvas-label="按住拖动擦出底下的风景。用方向键移动擦写，空格擦一下，Esc 退回原图"
+            data-on-status="雾起来了。按住照片擦一擦，写点什么。"
+            data-off-status="已退雾，回到原图。">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M7.5 12.8c-1.6 0-2.6-1.2-2.2-2.6.3-1.2 1.5-1.75 2.5-1.45.3-1.9 1.8-3.4 3.7-3.4 1.8 0 3.1 1.2 3.5 2.9.9-.4 2-.2 2.7.5.9 1 .5 2.7-.8 3.6-.7.5-1.7.7-2.6.6"/>
+              <path d="M7.7 16.2c1.8-.85 3.7.65 5.6.05 1.5-.5 2.8-.6 4.1-.2"/>
+              <path d="M8.6 19.3c1.4-.6 3.1.2 4.5-.2 1.1-.3 1.9-.3 3-.1"/>
+            </svg>
+            <span id="mistLabel">起雾</span>
+          </button>
+          <button id="postcardToggle" type="button" aria-haspopup="dialog" aria-label="把这一刻做成明信片" title="把这一刻做成明信片" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4.9 5.9c4.8-.32 9.5-.32 14.2 0 .3 4 .3 8.3 0 12.2-4.8.32-9.5.32-14.2 0-.3-4-.3-8.3 0-12.2Z" stroke-dasharray="1.5 1.8"/>
+              <path d="m7.9 14.8 2.7-3.1 2.1 2 1.5-1.6 2.1 2.7"/>
+              <circle cx="15.4" cy="9.2" r="1.15"/>
+            </svg>
+            <span>明信片</span>
           </button>
           <span id="soundStatus" role="status"></span>
           <button id="motionToggle" class="round" type="button" aria-label="暂停动效" title="暂停动效">
@@ -82,6 +110,7 @@
             <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>
           </button>
           </div>
+          <span id="mistStatus" class="sr-only" role="status" aria-live="polite"></span>
         </div>
         <figcaption>
           <div class="gallery" role="group" aria-label="切换雨林场景">
@@ -172,6 +201,106 @@
             </dl>
             <p>所以画一千次，平均只有十次会抽到最后那张签。点一下「重新生长」，留意叶柄，空隙每次都在不同的位置。</p>
             <a href="fern.html?points=1000">从一千个点开始 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </details>
+        <details id="tilt" name="notebook">
+          <summary>照片歪了 1.65°，笔尖差多远？</summary>
+          <div class="entry tilt-entry">
+            <p>我把首页的照片往右转了 1.65°。看着像随手贴的，写起字来却有个小麻烦。</p>
+            <p>假如笔尖离照片中心 300 像素，照抄鼠标坐标，落笔就会偏 8.6 像素。把角度拉大，再拖回零，看看两个点。</p>
+
+            <figure class="tilt-figure">
+              <div class="tilt-sketch-wrap">
+                <svg class="tilt-sketch" viewBox="0 0 320 268" role="img" aria-labelledby="tiltSvgTitle tiltSvgDesc" focusable="false">
+                  <title id="tiltSvgTitle">照片倾角与笔尖落点示意图</title>
+                  <desc id="tiltSvgDesc">从照片中心向右画一条 300 像素的半径，末端是笔尖实际位置，红色空心圈是不修正时的落点。倾角越大，两点间的弦越长。</desc>
+                  <defs>
+                    <clipPath id="tiltPhotoWindow">
+                      <rect x="21" y="63" width="150" height="98"/>
+                    </clipPath>
+                  </defs>
+
+                  <g id="tiltPhoto" transform="rotate(1.65 96 112)">
+                    <rect class="tilt-photo-shadow" x="15.6" y="58" width="164" height="112" rx="3.5"/>
+                    <rect class="tilt-photo-paper" x="14" y="56" width="164" height="112" rx="3.5"/>
+                    <g clip-path="url(#tiltPhotoWindow)">
+                      <rect class="tilt-photo-sky" x="21" y="63" width="150" height="98"/>
+                      <circle class="tilt-photo-sun" cx="148" cy="82" r="9"/>
+                      <path class="tilt-photo-hill" d="M21 128 C38 110 55 105 72 119 C86 131 100 131 115 119 C131 106 153 107 171 123 L171 161 L21 161 Z"/>
+                      <path class="tilt-photo-river" d="M21 144 C44 134 63 149 88 142 C113 135 139 149 171 137 L171 161 L21 161 Z"/>
+                      <path class="tilt-photo-line" d="M37 148 q8 -4 15 0 t15 0 M111 148 q8 -4 15 0 t15 0 M78 155 q7 -3 13 0 t13 0"/>
+                      <path class="tilt-photo-sprig" d="M32 111 q8 -17 25 -15 q-5 15 -20 17 M37 106 q9 -7 16 -9 M139 113 q5 -14 20 -15 q-1 12 -14 17 M143 109 q7 -6 13 -8"/>
+                      <text class="tilt-photo-caption" x="29" y="82">照片</text>
+                    </g>
+                    <g transform="rotate(-2.5 96 55)">
+                      <rect class="tilt-tape" x="70" y="48.5" width="52" height="13.5" rx="1"/>
+                      <path class="tilt-tape-line" d="M76 52 H116 M74 57 H118"/>
+                    </g>
+                  </g>
+
+                  <g id="tiltTurn" hidden>
+                    <line id="tiltRawRay" class="tilt-raw-ray" x1="96" y1="112" x2="293.67" y2="123.40"/>
+                    <path id="tiltArc" class="tilt-arc" d="M143.98 113.38 A48 48 0 0 1 143.92 114.76"/>
+                    <text id="tiltTurnLabel" class="tilt-label tilt-label-turn tilt-halo" x="10" y="21">红虚线多转了 θ</text>
+                  </g>
+
+                  <line id="tiltRadiusHalo" class="tilt-radius-halo" x1="96" y1="112" x2="293.92" y2="117.70"/>
+                  <line id="tiltRadius" class="tilt-radius" x1="96" y1="112" x2="293.92" y2="117.70"/>
+
+                  <line id="tiltChordHalo" class="tilt-chord-halo" x1="293.92" y1="117.70" x2="293.67" y2="123.40"/>
+                  <line id="tiltChord" class="tilt-chord" x1="293.92" y1="117.70" x2="293.67" y2="123.40"/>
+
+                  <circle class="tilt-center-halo" cx="96" cy="112" r="4.6"/>
+                  <circle class="tilt-center-dot" cx="96" cy="112" r="2.4"/>
+                  <text class="tilt-var tilt-halo" x="80" y="127">O</text>
+
+                  <g id="tiltTip" transform="translate(293.92 117.70)">
+                    <circle class="tilt-tip-halo" r="3.9"/>
+                    <circle class="tilt-dot" r="3.1"/>
+                  </g>
+                  <g id="tiltRaw" transform="translate(293.67 123.40)">
+                    <circle class="tilt-ring" r="5.1"/>
+                  </g>
+
+                  <line id="tiltTipLead" class="tilt-leader tilt-leader-ink" x1="300" y1="29" x2="294.50" y2="109.22"/>
+                  <line id="tiltRawLead" class="tilt-leader tilt-leader-red" x1="300" y1="243" x2="294.12" y2="131.89"/>
+                  <line id="tiltGapLead" class="tilt-leader tilt-leader-red" x1="287.67" y1="139.40" x2="290.47" y2="130.77"/>
+
+                  <text class="tilt-label tilt-label-tip tilt-halo" x="315" y="21" text-anchor="end">笔尖实际位置</text>
+                  <text class="tilt-label tilt-label-raw tilt-halo" x="315" y="260" text-anchor="end">未修正的落点</text>
+                  <text id="tiltRadiusLabel" class="tilt-label tilt-label-radius tilt-halo" x="242.86" y="106.22" text-anchor="middle">半径 300 px</text>
+                  <text id="tiltGapLabel" class="tilt-label tilt-label-gap tilt-halo" x="283.67" y="148.40" text-anchor="end">相距 8.6 px</text>
+                </svg>
+              </div>
+
+              <div class="tilt-console">
+                <div class="tilt-bar">
+                  <label for="tiltAngle">倾角</label>
+                  <output id="tiltAngleOut" for="tiltAngle">1.65°</output>
+                  <span class="tilt-distance">相距 <strong id="tiltGapOut">8.6 px</strong></span>
+                </div>
+                <input id="tiltAngle" class="tilt-range" type="range" min="0" max="12" step="0.05" value="1.65" aria-valuetext="倾角 1.65 度，两点相距 8.6 像素">
+                <div class="tilt-presets" role="group" aria-label="常用倾角">
+                  <button type="button" data-tilt="0" aria-label="把倾角调到 0 度">0°</button>
+                  <button type="button" data-tilt="1.65" aria-pressed="true" aria-label="回到照片原来的 1.65 度" title="照片原来就歪了 1.65°">1.65°</button>
+                  <button type="button" data-tilt="8" aria-label="把倾角调到 8 度">8°</button>
+                  <button type="button" data-tilt="12" aria-label="把倾角调到 12 度">12°</button>
+                </div>
+              </div>
+
+              <figcaption class="tilt-caption">
+                <p class="tilt-legend">
+                  <span><i class="tilt-mark tilt-mark-dot" aria-hidden="true"></i>绿实点是笔尖实际位置</span>
+                  <span><i class="tilt-mark tilt-mark-ring" aria-hidden="true"></i>红圈是不修正时的落点</span>
+                </p>
+                <p class="tilt-formula">两点间的弦长是 <span class="tilt-equation">2 × 300 × sin(<span id="tiltFormulaAngle">1.65°</span> ÷ 2) = <span id="tiltFormulaGap">8.6 px</span></span></p>
+                <p class="tilt-fine">半径 300 px 只是举例，换个半径，误差按比例变。</p>
+              </figcaption>
+            </figure>
+
+            <p>图里，笔尖沿着照片上的半径一起转。要是把屏幕上的坐标原样交给照片，落笔时又会转一次。图里的两点离圆心一样远，连起来就是一条弦。</p>
+            <p>所以每次落笔前，我都让笔尖绕着照片中心往回转 1.65°。照片歪着贴，字就能写在指尖底下。</p>
+            <a href="#home" id="writeOnPhoto">去照片上写一笔 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </details>
       </section>

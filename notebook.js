@@ -191,4 +191,145 @@
     draw();
     canvas.parentNode.classList.add("drawn");
   }
+
+  // Measure how far the uncorrected cursor lands from the pen.
+  {
+    const tiltNote = document.getElementById("tilt");
+    const tiltAngle = tiltNote && tiltNote.querySelector("#tiltAngle");
+    if (tiltAngle) {
+      const tiltPart = id => tiltNote.querySelector("#" + id);
+      const presets = tiltNote.querySelectorAll("[data-tilt]");
+      const tiltPhoto = tiltPart("tiltPhoto");
+      const tiltRadius = tiltPart("tiltRadius");
+      const tiltRadiusHalo = tiltPart("tiltRadiusHalo");
+      const tiltRadiusLabel = tiltPart("tiltRadiusLabel");
+      const tiltTip = tiltPart("tiltTip");
+      const tiltRaw = tiltPart("tiltRaw");
+      const tiltTipLead = tiltPart("tiltTipLead");
+      const tiltRawLead = tiltPart("tiltRawLead");
+      const tiltChord = tiltPart("tiltChord");
+      const tiltChordHalo = tiltPart("tiltChordHalo");
+      const tiltGapLabel = tiltPart("tiltGapLabel");
+      const tiltGapLead = tiltPart("tiltGapLead");
+      const tiltTurn = tiltPart("tiltTurn");
+      const tiltRawRay = tiltPart("tiltRawRay");
+      const tiltArc = tiltPart("tiltArc");
+      const tiltAngleOut = tiltPart("tiltAngleOut");
+      const tiltGapOut = tiltPart("tiltGapOut");
+      const tiltFormulaAngle = tiltPart("tiltFormulaAngle");
+      const tiltFormulaGap = tiltPart("tiltFormulaGap");
+
+      // SVG geometry: center O is (96, 112); a 198-unit drawn radius stands for 300 CSS px.
+      const tiltCx = 96, tiltCy = 112, tiltRadiusUnits = 198, tiltExample = 300;
+      const tiltArcRadius = 48, tiltTurnFrom = 4;
+      const tiltMax = Number(tiltAngle.max) || 12;
+      const tiltFmt = value => (Math.round(value * 100) / 100).toFixed(2);
+
+      function tiltSetLine(line, x1, y1, x2, y2) {
+        line.setAttribute("x1", tiltFmt(x1));
+        line.setAttribute("y1", tiltFmt(y1));
+        line.setAttribute("x2", tiltFmt(x2));
+        line.setAttribute("y2", tiltFmt(y2));
+      }
+
+      function tiltShow(element, visible) {
+        if (visible) element.removeAttribute("hidden");
+        else element.setAttribute("hidden", "");
+      }
+
+      // Step back from a target toward the leader's start so the line never sits on a marker.
+      function tiltStopShort(targetX, targetY, fromX, fromY, by) {
+        const dx = fromX - targetX, dy = fromY - targetY;
+        const length = Math.hypot(dx, dy) || 1;
+        return [targetX + dx / length * by, targetY + dy / length * by];
+      }
+
+      function drawTilt() {
+        const deg = Math.min(tiltMax, Math.max(0, Number(tiltAngle.value) || 0));
+        const rad = deg * Math.PI / 180;
+        // The photo turns clockwise by θ. Its rightward radius ends at the real pen tip.
+        const px = tiltCx + tiltRadiusUnits * Math.cos(rad);
+        const py = tiltCy + tiltRadiusUnits * Math.sin(rad);
+        // Raw screen offsets used as photo coordinates turn one more θ, so the wrong mark lands at 2θ.
+        const wx = tiltCx + tiltRadiusUnits * Math.cos(rad * 2);
+        const wy = tiltCy + tiltRadiusUnits * Math.sin(rad * 2);
+        // Chord of a circle with r = 300 between the two radii separated by θ.
+        const distance = 2 * tiltExample * Math.sin(rad / 2);
+        const gapText = distance.toFixed(1) + " px";
+        const angleText = String(Number(deg.toFixed(2))) + "°";
+
+        tiltPhoto.setAttribute("transform", "rotate(" + deg + " " + tiltCx + " " + tiltCy + ")");
+        tiltSetLine(tiltRadiusHalo, tiltCx, tiltCy, px, py);
+        tiltSetLine(tiltRadius, tiltCx, tiltCy, px, py);
+        tiltTip.setAttribute("transform", "translate(" + tiltFmt(px) + " " + tiltFmt(py) + ")");
+        tiltRaw.setAttribute("transform", "translate(" + tiltFmt(wx) + " " + tiltFmt(wy) + ")");
+
+        const labelX = tiltCx + tiltRadiusUnits * .74 * Math.cos(rad) + 14 * Math.sin(rad);
+        const labelY = tiltCy + tiltRadiusUnits * .74 * Math.sin(rad) - 14 * Math.cos(rad) + 4;
+        tiltRadiusLabel.setAttribute("x", tiltFmt(labelX));
+        tiltRadiusLabel.setAttribute("y", tiltFmt(labelY));
+
+        const tipStartX = 300, tipStartY = 29, rawStartX = 300, rawStartY = 243;
+        const tipEnd = tiltStopShort(px, py, tipStartX, tipStartY, 8.5);
+        const rawEnd = tiltStopShort(wx, wy, rawStartX, rawStartY, 8.5);
+        tiltSetLine(tiltTipLead, tipStartX, tipStartY, tipEnd[0], tipEnd[1]);
+        tiltSetLine(tiltRawLead, rawStartX, rawStartY, rawEnd[0], rawEnd[1]);
+
+        const midX = (px + wx) / 2, midY = (py + wy) / 2;
+        const gapX = Math.min(px, wx) - 10, gapY = wy + 25;
+        tiltGapLabel.setAttribute("x", tiltFmt(gapX));
+        tiltGapLabel.setAttribute("y", tiltFmt(gapY));
+        tiltGapLabel.textContent = "相距 " + gapText;
+
+        const flat = deg === 0;
+        for (const chordLine of [tiltChord, tiltChordHalo]) {
+          tiltSetLine(chordLine, px, py, wx, wy);
+          tiltShow(chordLine, !flat);
+        }
+        tiltShow(tiltGapLead, !flat);
+        if (!flat) {
+          const startX = gapX + 4, startY = gapY - 9;
+          const vx = startX - midX, vy = startY - midY, length = Math.hypot(vx, vy) || 1;
+          let cut = 5.5, endX, endY;
+          do {
+            endX = midX + vx / length * cut;
+            endY = midY + vy / length * cut;
+            cut += .75;
+          } while (cut < 30 && (Math.hypot(endX - wx, endY - wy) < 7.3 || Math.hypot(endX - px, endY - py) < 6.3));
+          tiltSetLine(tiltGapLead, startX, startY, endX, endY);
+        }
+
+        const showTurn = deg >= tiltTurnFrom;
+        tiltShow(tiltTurn, showTurn);
+        if (showTurn) {
+          tiltSetLine(tiltRawRay, tiltCx, tiltCy, wx, wy);
+          const ax = tiltCx + tiltArcRadius * Math.cos(rad);
+          const ay = tiltCy + tiltArcRadius * Math.sin(rad);
+          const bx = tiltCx + tiltArcRadius * Math.cos(rad * 2);
+          const by = tiltCy + tiltArcRadius * Math.sin(rad * 2);
+          tiltArc.setAttribute("d", "M" + tiltFmt(ax) + " " + tiltFmt(ay) +
+            "A" + tiltArcRadius + " " + tiltArcRadius + " 0 0 1 " + tiltFmt(bx) + " " + tiltFmt(by));
+        }
+
+        tiltAngleOut.textContent = angleText;
+        for (const button of presets) {
+          button.setAttribute("aria-pressed", String(Number(button.dataset.tilt) === deg));
+        }
+        tiltGapOut.textContent = gapText;
+        tiltFormulaAngle.textContent = angleText;
+        tiltFormulaGap.textContent = gapText;
+        tiltAngle.style.setProperty("--tilt-fill", (deg / tiltMax * 100).toFixed(2) + "%");
+        tiltAngle.setAttribute("aria-valuetext", "倾角 " + angleText.replace("°", " 度") + "，两点相距 " + gapText.replace(" px", " 像素"));
+      }
+
+      tiltAngle.addEventListener("input", drawTilt);
+      for (const tiltButton of presets) {
+        tiltButton.addEventListener("click", () => {
+          tiltAngle.value = tiltButton.dataset.tilt;
+          drawTilt();
+        });
+      }
+      drawTilt();
+    }
+  }
 })();

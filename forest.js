@@ -43,6 +43,7 @@
     home.style.setProperty("--progress", scene * 100 + "%");
     setProjection();
     seedWeather();
+    window.dispatchEvent(new CustomEvent("forest:scenechange", {detail: {scene, photo: photos[scene]}}));
   }
 
   document.querySelector(".previous").addEventListener("click", () => switchScene(-1));
@@ -180,12 +181,16 @@
   }
 
   function atmosphere(dt) {
-    const x = pointer.present && pointer.custom ? pointer.local.x / width - .5 : 0;
-    const y = pointer.present && pointer.custom ? pointer.local.y / height - .5 : 0;
-    const easing = 1 - Math.exp(-dt * 4);
-    offsetX += (x * -Math.min(width * .023, 36) - offsetX) * easing;
-    offsetY += (y * -Math.min(height * .022, 25) - offsetY) * easing;
-    scenery.style.transform = "translate3d(" + offsetX.toFixed(2) + "px," + offsetY.toFixed(2) + "px,0) scale(1.035)";
+    // Hold the scene still while the fog layer is being written on so the
+    // blurred fog backdrop and the revealed photograph stay in register.
+    if (!root.classList.contains("mist-on")) {
+      const x = pointer.present && pointer.custom ? pointer.local.x / width - .5 : 0;
+      const y = pointer.present && pointer.custom ? pointer.local.y / height - .5 : 0;
+      const easing = 1 - Math.exp(-dt * 4);
+      offsetX += (x * -Math.min(width * .023, 36) - offsetX) * easing;
+      offsetY += (y * -Math.min(height * .022, 25) - offsetY) * easing;
+      scenery.style.transform = "translate3d(" + offsetX.toFixed(2) + "px," + offsetY.toFixed(2) + "px,0) scale(1.035)";
+    }
     weather.clearRect(0, 0, width, height);
     weather.save();
     weather.translate(originX + offsetX, originY + offsetY);
@@ -248,7 +253,7 @@
     const distance = Math.hypot(x - pointer.x, y - pointer.y);
     pointer.present = true;
     pointer.onLink = !!event.target.closest(controls);
-    pointer.custom = !pointer.onLink && !!event.target.closest("#home");
+    pointer.custom = !root.classList.contains("mist-on") && !pointer.onLink && !!event.target.closest("#home");
     if (pointer.custom) pointer.local = localPoint(x, y);
     root.classList.toggle("has-pointer", pointer.custom);
     if (distance > 3 && pointer.custom && sparks.length < 58) {
@@ -263,6 +268,7 @@
     if (paused || event.target.closest(controls) || event.button !== 0) return;
     const x = event.clientX, y = event.clientY;
     const inPhoto = !!event.target.closest("#home");
+    if (inPhoto && root.classList.contains("mist-on")) return;
     ripples.push({x, y, scroll: scrollY, local: inPhoto ? localPoint(x, y) : null, age: 0});
     if (ripples.length > 5) ripples.shift();
     if (!inPhoto) return requestFrame();
@@ -409,7 +415,7 @@
   let gesture;
   document.addEventListener("pointerdown", event => {
     if (event.pointerType !== "touch") return splash(event);
-    if (event.isPrimary && !event.target.closest(controls)) {
+    if (event.isPrimary && !event.target.closest(controls) && !(root.classList.contains("mist-on") && home.contains(event.target))) {
       gesture = {id: event.pointerId, x: event.clientX, y: event.clientY, hero: home.contains(event.target)};
     } else gesture = null;
   }, {passive: true});
@@ -437,6 +443,19 @@
     visible = entry.isIntersecting;
     requestFrame();
   }).observe(home);
+  // Minimal bridge for the optional mist-glass layer (mist.js). Nothing here
+  // runs unless the visitor explicitly opens the fog.
+  window.haoshuForest = {
+    get scene() { return scene; },
+    get photo() { return photos[scene]; },
+    view() { return {width, height, pictureWidth, pictureHeight, originX, originY, offsetX, offsetY}; },
+    settle() {
+      offsetX = offsetY = 0;
+      scenery.style.transform = "";
+      pointer.custom = false;
+      root.classList.remove("has-pointer");
+    }
+  };
   window.addEventListener("resize", resize);
   new ResizeObserver(resize).observe(home);
   resize();
