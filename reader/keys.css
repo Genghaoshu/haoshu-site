@@ -1,0 +1,511 @@
+/* reader/keys.css — visuals for the standalone reader piano keyboard.
+   Every rule is scoped under .rk-shell[data-rk-root] (inside the host element);
+   the only outside condition is the page-level html[data-still="true"] switch.
+   Mount with reader/keys.js: mountKeys(host, on, off).
+
+   Note: the key/label rules intentionally use !important after a full `all: unset`
+   reset so global page rules such as `button { ... }` or `#host button { ... }`
+   cannot repaint the instrument. */
+
+.rk-shell[data-rk-root],
+.rk-shell[data-rk-root] *,
+.rk-shell[data-rk-root] *::before,
+.rk-shell[data-rk-root] *::after {
+  box-sizing: border-box;
+}
+
+.rk-shell[data-rk-root] {
+  --rk-ivory-hi: #eadcc0;
+  --rk-ivory-mid: #dfcfaf;
+  --rk-ivory-lo: #b39c76;
+  --rk-ebony-hi: #2d241d;
+  --rk-ebony-mid: #1c1612;
+  --rk-ebony-lo: #0c0907;
+  --rk-wood-hi: #604026;
+  --rk-wood-mid: #3c2515;
+  --rk-wood-lo: #20130b;
+  --rk-felt-hi: #8a2d28;
+  --rk-felt-mid: #6e211e;
+  --rk-felt-lo: #3a1010;
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rk-ivory-hi);
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-align: left;
+  direction: ltr;
+  isolation: isolate;
+  container-type: inline-size;
+  container-name: rk;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Old wood case, thin rim + muted red felt ---------- */
+
+.rk-shell[data-rk-root] .rk-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 86px;
+  height: clamp(76px, 15.3cqw, 100px);
+  margin: 0;
+  padding: 3px 4px 4px;
+  border: 0;
+  border-radius: 5px 5px 6px 6px;
+  outline: none !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 219, 170, 0.11) 0%,
+      rgba(255, 219, 170, 0.02) 24%,
+      rgba(0, 0, 0, 0) 48%,
+      rgba(0, 0, 0, 0.16) 80%,
+      rgba(0, 0, 0, 0.34) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 221, 176, 0.04) 0,
+      rgba(255, 221, 176, 0.04) 1px,
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0) 5px,
+      rgba(0, 0, 0, 0.055) 5px,
+      rgba(0, 0, 0, 0.055) 6px,
+      rgba(0, 0, 0, 0) 6px,
+      rgba(0, 0, 0, 0) 11px
+    ),
+    linear-gradient(180deg, var(--rk-wood-hi) 0%, #452b18 24%, #2e1c10 68%, var(--rk-wood-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 225, 183, 0.2),
+    inset 1px 0 0 rgba(255, 220, 172, 0.08),
+    inset -1px 0 0 rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.68),
+    0 3px 5px rgba(0, 0, 0, 0.5),
+    0 14px 22px -8px rgba(0, 0, 0, 0.68);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rk-shell[data-rk-root] .rk-board:focus-visible {
+  outline: 2px solid rgba(238, 207, 158, 0.64) !important;
+  outline-offset: 2px !important;
+}
+
+.rk-shell[data-rk-root] .rk-felt {
+  position: relative;
+  z-index: 3;
+  display: block;
+  flex: 0 0 3px;
+  height: 3px;
+  margin: 0 1px;
+  padding: 0;
+  border: 0;
+  border-radius: 1px 1px 0 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 174, 152, 0.11) 0,
+      rgba(255, 174, 152, 0.11) 1px,
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0) 3px
+    ),
+    linear-gradient(
+      90deg,
+      #2b0c0c 0%,
+      #551717 13%,
+      var(--rk-felt-hi) 40%,
+      #822823 53%,
+      var(--rk-felt-mid) 76%,
+      #481414 92%,
+      #220909 100%
+    );
+  box-shadow:
+    0 1px 0 rgba(22, 6, 6, 0.6),
+    0 2px 3px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 192, 168, 0.13);
+  pointer-events: none;
+}
+
+/* ---------- Key bed ---------- */
+
+.rk-shell[data-rk-root] .rk-keys {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 2px 2px;
+  background: #120c08;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Warm light from upper-left, cool falloff to the right, contact shadow under the felt. */
+.rk-shell[data-rk-root] .rk-keys::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  border-radius: 0 0 2px 2px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 5, 3, 0.62) 0%,
+      rgba(9, 5, 3, 0.26) 6%,
+      rgba(9, 5, 3, 0) 17%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 213, 157, 0.085) 0%,
+      rgba(255, 213, 157, 0.025) 19%,
+      rgba(0, 0, 0, 0) 40%,
+      rgba(5, 3, 2, 0.08) 72%,
+      rgba(5, 3, 2, 0.27) 100%
+    ),
+    linear-gradient(0deg, rgba(5, 3, 2, 0.24) 0%, rgba(5, 3, 2, 0) 10%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+/* ---------- Shared button reset (immune to page button styles) ---------- */
+
+.rk-shell[data-rk-root] .rk-keys .rk-key {
+  all: unset !important;
+  position: absolute !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  background: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  letter-spacing: normal !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  float: none !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  pointer-events: auto !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-user-drag: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.rk-shell[data-rk-root] .rk-keys .rk-key:focus {
+  outline: none !important;
+}
+
+.rk-shell[data-rk-root] .rk-keys .rk-key:focus-visible {
+  outline: 2px solid rgba(238, 207, 158, 0.74) !important;
+  outline-offset: -3px !important;
+}
+
+/* ---------- Aged ivory white keys ---------- */
+
+.rk-shell[data-rk-root] .rk-keys .rk-key--white {
+  top: 0 !important;
+  right: auto !important;
+  bottom: 0 !important;
+  left: calc(var(--rk-i, 0) * (100% / 15)) !important;
+  z-index: 1 !important;
+  width: calc(100% / 15) !important;
+  height: auto !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(23, 14, 8, 0.6) !important;
+  border-radius: 0 0 4px 4px / 0 0 5px 5px !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(31, 19, 10, 0.46) 0%,
+      rgba(31, 19, 10, 0.14) 7%,
+      rgba(31, 19, 10, 0) 15%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(36, 22, 12, 0.25) 0%,
+      rgba(255, 249, 234, 0.19) 5%,
+      rgba(255, 255, 255, 0) 18%,
+      rgba(255, 255, 255, 0) 76%,
+      rgba(71, 48, 28, 0.1) 91%,
+      rgba(31, 19, 10, 0.29) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #c2af8c 0%,
+      #ddcdae 11%,
+      var(--rk-ivory-hi) 32%,
+      #e3d4b5 55%,
+      #d4c19d 78%,
+      #bda780 92%,
+      #99815c 100%
+    ) !important;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 248, 232, 0.25),
+    inset -1px 0 0 rgba(255, 246, 226, 0.11),
+    inset 0 -1px 0 rgba(255, 243, 220, 0.15),
+    0 2px 2px rgba(0, 0, 0, 0.28) !important;
+  transform: translateY(0) !important;
+  filter: none !important;
+  transition:
+    transform 65ms ease-out,
+    filter 75ms ease-out,
+    box-shadow 75ms ease-out !important;
+  animation: none !important;
+}
+
+.rk-shell[data-rk-root] .rk-keys .rk-key--white:last-child {
+  border-right-color: transparent !important;
+}
+
+/* Thick front lip of each ivory slab. */
+.rk-shell[data-rk-root] .rk-keys .rk-key--white::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+  height: 10%;
+  min-height: 5px;
+  max-height: 10px;
+  border-radius: 0 0 4px 4px / 0 0 5px 5px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 249, 235, 0.21) 0%,
+    rgba(255, 249, 235, 0.05) 18%,
+    rgba(66, 44, 25, 0.1) 42%,
+    rgba(43, 27, 14, 0.28) 100%
+  );
+  pointer-events: none;
+}
+
+.rk-shell[data-rk-root] .rk-keys .rk-key--white[data-active="true"] {
+  transform: translateY(2px) !important;
+  filter: brightness(0.9) saturate(0.94) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(32, 19, 10, 0.33),
+    inset 1px 0 0 rgba(255, 248, 232, 0.1),
+    inset -1px 0 0 rgba(255, 246, 226, 0.05),
+    0 1px 1px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* ---------- Ebony black keys ---------- */
+
+.rk-shell[data-rk-root] .rk-keys .rk-key--black {
+  top: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: calc(var(--rk-b, 1) * (100% / 15)) !important;
+  z-index: 2 !important;
+  width: calc((100% / 15) * 0.62) !important;
+  height: 62% !important;
+  border: 0 !important;
+  border-radius: 0 0 3px 3px / 0 0 4px 4px !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.56) 0%,
+      rgba(0, 0, 0, 0.14) 8%,
+      rgba(0, 0, 0, 0) 20%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(132, 100, 68, 0.35) 0%,
+      rgba(88, 64, 42, 0.21) 8%,
+      rgba(30, 22, 16, 0.04) 24%,
+      rgba(8, 7, 6, 0.12) 72%,
+      rgba(0, 0, 0, 0.45) 92%,
+      rgba(0, 0, 0, 0.62) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #0d0a08 0%,
+      #17120f 12%,
+      var(--rk-ebony-hi) 38%,
+      #2c231c 55%,
+      #201914 76%,
+      var(--rk-ebony-mid) 91%,
+      var(--rk-ebony-lo) 100%
+    ) !important;
+  box-shadow:
+    0 5px 6px -1px rgba(6, 4, 2, 0.64),
+    0 2px 2px rgba(6, 4, 2, 0.5),
+    inset 0 1px 0 rgba(255, 229, 196, 0.14),
+    inset 1px 0 0 rgba(255, 225, 188, 0.09),
+    inset -1px 0 0 rgba(0, 0, 0, 0.6),
+    inset 0 -1px 0 rgba(255, 220, 180, 0.06) !important;
+  transform: translate(-50%, 0) !important;
+  filter: none !important;
+  transition:
+    transform 60ms ease-out,
+    filter 75ms ease-out,
+    box-shadow 75ms ease-out !important;
+  animation: none !important;
+}
+
+/* Rounded ebony front edge, a faint warm sheen. */
+.rk-shell[data-rk-root] .rk-keys .rk-key--black::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+  height: 11%;
+  min-height: 3px;
+  border-radius: 0 0 3px 3px / 0 0 4px 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 225, 188, 0.1) 0%,
+    rgba(255, 225, 188, 0.02) 26%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.rk-shell[data-rk-root] .rk-keys .rk-key--black[data-active="true"] {
+  transform: translate(-50%, 1.5px) !important;
+  filter: brightness(0.94) !important;
+  box-shadow:
+    0 2px 3px rgba(6, 4, 2, 0.56),
+    0 1px 1px rgba(6, 4, 2, 0.46),
+    inset 0 2px 3px rgba(0, 0, 0, 0.5),
+    inset 1px 0 0 rgba(255, 225, 188, 0.05),
+    inset -1px 0 0 rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ---------- Restrained key legends ---------- */
+
+.rk-shell[data-rk-root] .rk-keys .rk-key__label {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 15% !important;
+  z-index: 2 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.02em !important;
+  text-align: center !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  white-space: nowrap !important;
+  color: rgba(43, 29, 17, 0.68) !important;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.32) !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.rk-shell[data-rk-root] .rk-keys .rk-key--black .rk-key__label {
+  bottom: 8% !important;
+  font-size: 9px !important;
+  letter-spacing: 0.01em !important;
+  color: rgba(232, 215, 190, 0.65) !important;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+/* ---------- Subtle hover (fine pointers only) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .rk-shell[data-rk-root] .rk-keys .rk-key--white:not([data-active="true"]):hover {
+    filter: brightness(1.022) !important;
+  }
+
+  .rk-shell[data-rk-root] .rk-keys .rk-key--black:not([data-active="true"]):hover {
+    filter: brightness(1.13) !important;
+  }
+}
+
+/* ---------- Narrow / touch: no legends on phones ---------- */
+
+@media (hover: none), (pointer: coarse) {
+  .rk-shell[data-rk-root] .rk-keys .rk-key__label {
+    display: none !important;
+  }
+}
+
+@container rk (max-width: 430px) {
+  .rk-shell[data-rk-root] .rk-keys .rk-key__label {
+    display: none !important;
+  }
+}
+
+/* ---------- Short landscape screens ---------- */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .rk-shell[data-rk-root] .rk-board {
+    height: 60px;
+  }
+
+  .rk-shell[data-rk-root] .rk-keys .rk-key__label {
+    bottom: 18% !important;
+    font-size: 9px !important;
+  }
+
+  .rk-shell[data-rk-root] .rk-keys .rk-key--black .rk-key__label {
+    bottom: 9% !important;
+    font-size: 8px !important;
+  }
+}
+
+/* ---------- Reduced motion / page still mode ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-shell[data-rk-root] .rk-keys .rk-key {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+html[data-still="true"] .rk-shell[data-rk-root] .rk-keys .rk-key {
+  transition: none !important;
+  animation: none !important;
+}

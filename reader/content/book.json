@@ -1,0 +1,152 @@
+[
+  {
+    "id": "field",
+    "title": "麦田里的糖",
+    "art": [
+      "field"
+    ],
+    "layers": [
+      "field",
+      "sugar"
+    ],
+    "focus": [
+      0.51,
+      0.55
+    ],
+    "lines": [
+      "那一年，麦子比我高。",
+      "车铃不响了，车把上还系着半根红绳。",
+      "一斤糖，她要称多少次？"
+    ],
+    "works": [
+      {
+        "name": "一张糖纸",
+        "type": "记忆片段",
+        "file": "wrapper.txt",
+        "sample": true
+      },
+      {
+        "name": "后座",
+        "type": "短诗",
+        "file": "bicycle.txt",
+        "sample": true
+      },
+      {
+        "name": "秤",
+        "type": "微小说",
+        "file": "scales.txt",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "id": "lane",
+    "title": "雾里的故事",
+    "art": [
+      "empty",
+      "lane"
+    ],
+    "layers": [
+      "lane"
+    ],
+    "focus": [
+      0.593,
+      0.53
+    ],
+    "lines": [
+      "巷子尽头，原来有一座车站。",
+      "她撑开了那把还没买的伞。"
+    ],
+    "works": [
+      {
+        "name": "慢车",
+        "type": "短篇",
+        "file": "train.txt",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "id": "sea",
+    "title": "面向落日的人",
+    "art": [
+      "sea"
+    ],
+    "layers": [
+      "sea",
+      "figure"
+    ],
+    "focus": [
+      0.562,
+      0.54
+    ],
+    "lines": [
+      "我在他背后，替他想了好几件心事。",
+      "他只是站着，等自己的影子淡下去。",
+      "后来，海和天之间只剩下一条缝。"
+    ],
+    "works": [
+      {
+        "name": "背面",
+        "type": "散文",
+        "file": "tide.txt",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "id": "room",
+    "title": "阳光正好的琴房",
+    "art": [
+      "room",
+      "dream"
+    ],
+    "layers": [
+      "room"
+    ],
+    "focus": [
+      0.508,
+      0.5
+    ],
+    "lines": [
+      "窗外那座城，还差几个音。",
+      "你听，森林里有人把门推开了。"
+    ],
+    "works": [
+      {
+        "name": "第四只手",
+        "type": "童话",
+        "file": "duet.txt",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "id": "lamp",
+    "title": "一盏灯",
+    "art": [
+      "lamp",
+      "dawn"
+    ],
+    "layers": [
+      "lamp"
+    ],
+    "focus": [
+      0.554,
+      0.5
+    ],
+    "lines": [
+      "雪已经盖住了回来的脚印。",
+      "窗纸上，多了一双剥橘子的手。",
+      "天亮时，两只凳子都搬到了门外。"
+    ],
+    "works": [
+      {
+        "name": "小板凳",
+        "type": "随笔",
+        "file": "light.txt",
+        "sample": true
+      }
+    ]
+  }
+]

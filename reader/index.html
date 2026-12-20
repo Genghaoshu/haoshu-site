@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171610">
+  <meta name="description" content="一封写给陌生人的信。沿着麦田、雾巷、海边、琴房和冬夜的灯，走进五段交互文学。">
+  <title>可能存在的读者 · The Possible Reader</title>
+  <link rel="icon" href="../assets/sprig.svg">
+  <link rel="modulepreload" href="./stage.js">
+  <link rel="preload" href="art/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="keys.css">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-page="cover">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 32 24"><path d="M29 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="forward" viewBox="0 0 32 24"><path d="M3 12h26m-8-8 8 8-8 8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="2.2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20z"/></symbol>
+    <symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.4"/><circle cx="15.5" cy="17" r="2.4"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h13"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M3 15v5h5"/></symbol>
+    <symbol id="book" viewBox="0 0 26 22"><path d="M13 5Q8 2 2 3v15q6-1 11 2 5-3 11-2V3q-6-1-11 2v15"/></symbol>
+    <symbol id="mail" viewBox="0 0 28 22"><path d="M2 3h24v16H2zM2 4l12 9 12-9M2 18l8-8m8 0 8 8"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M3 21c6-8 10-9 16-17M7 16C5 7 15 4 22 2l-3 8-5 1 3 1q-4 6-10 4Z"/></symbol>
+    <symbol id="sprig" viewBox="0 0 70 42"><g stroke-width="1.1"><path d="M2 39C26 26 42 25 64 4M20 31Q16 26 13 20M30 27Q33 31 46 29"/><path d="M21 30q-11-1-11-15 11 4 11 15ZM31 26Q23 19 31 4q6 10 0 22Zm9-5Q36 10 49 4q-1 10-9 17Zm-8 7q11-6 21 0-14 6-21 0Zm14-11q11-6 22-2-14 7-22 2Zm4-5Q54 2 68 1q-6 8-18 11Z" fill="currentColor" fill-opacity=".25"/></g></symbol>
+  </svg>
+  <main id="film">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="scrim"></div>
+    <div class="grain"></div>
+    <div class="ink" id="fade"></div>
+    <header id="toolbar" class="ui">
+      <a id="backlink" class="tool" href="../" aria-label="返回草稿本"><svg><use href="#back"/></svg><span>草稿本</span></a>
+      <nav aria-label="阅读工具">
+        <button class="tool" id="audio" aria-pressed="false" aria-label="开启声音" title="开启声音">
+          <span class="soundmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="soundText">开启声音</span>
+        </button>
+        <button class="tool icon" id="pauseBtn" title="暂停画面" aria-label="暂停画面"><svg><use href="#pause"/></svg></button>
+        <button class="tool icon" id="options" aria-haspopup="dialog" title="画质、音量和动态" aria-label="画质、音量和动态"><svg><use href="#controls"/></svg></button>
+        <button class="tool icon" id="hide" title="只看风景 (R)" aria-label="只看风景"><svg><use href="#quiet"/></svg></button>
+        <button class="tool" id="chapters" aria-haspopup="dialog"><svg><use href="#menu"/></svg><span>目录</span></button>
+      </nav>
+    </header>
+    <button id="restore" hidden class="tool" aria-label="显示阅读工具"><svg><use href="#quiet"/></svg></button>
+    <section class="ui" id="opening" aria-labelledby="bookTitle">
+      <div class="mast"><svg><use href="#sprig"/></svg><span>The Possible Reader</span></div>
+      <h1 id="bookTitle">可能存在的读者</h1>
+      <p>写这封信的时候，<br>我还不知道你叫什么。</p>
+      <button id="unseal" class="textlink"><span>拆开信封</span><svg><use href="#forward"/></svg></button>
+    </section>
+    <div id="inscription" aria-hidden="true"><span>致一位可能存在的读者</span><span>致你。</span></div>
+    <button id="wax" tabindex="-1" aria-label="打开信件" class="ui"><i></i></button>
+    <section id="ending" class="ui" hidden>
+      <div class="mast"><svg><use href="#sprig"/></svg><span>The Possible Reader</span></div>
+      <h2>致你。</h2>
+      <button id="finalRead" class="textlink"><svg><use href="#mail"/></svg>读完这封信</button>
+      <div class="end-actions"><button id="makeCard" class="textlink"><svg><use href="#pen"/></svg>写张明信片</button>
+      <button id="replay" class="textlink">重新启程</button></div>
+      <a class="textlink" id="return" href="../">回到草稿本 <svg><use href="#forward"/></svg></a>
+    </section>
+    <section id="scene" class="ui" hidden aria-labelledby="title">
+      <div id="words">
+        <div class="chapterNo"><span id="number"></span></div>
+        <h2 id="title" tabindex="-1"></h2>
+        <p id="verse"></p>
+        <button class="textlink" id="read"><svg><use href="#book"/></svg><span id="readText">阅读</span></button>
+      </div>
+      <button class="spot" id="spot" hidden><span></span></button>
+      <div id="playArea">
+        <div id="specific"></div>
+        <div id="keys"></div>
+      </div>
+      <footer>
+        <button id="prev" class="textlink" title="上一章"><svg><use href="#back"/></svg><span>上一章</span></button>
+        <nav id="sequence" aria-label="切换章节"></nav>
+        <button id="next" class="textlink"><span>下一章</span><svg><use href="#forward"/></svg></button>
+      </footer>
+    </section>
+    <p class="sr" id="announcement" role="status"></p>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <dialog id="setup" class="sheet" aria-labelledby="setupTitle">
+    <button class="close" aria-label="关闭设置"><svg><use href="#close"/></svg></button>
+    <h2 id="setupTitle">阅读设置</h2>
+    <div class="opt"><label for="volume">音量</label><input type="range" id="volume" min="0" max="100" value="48"><output for="volume">48%</output></div>
+    <div class="opt"><label for="quality">画质</label><select id="quality"><option value="auto">自动</option><option value="high">高</option><option value="low">低</option></select></div>
+    <label class="opt">减少动态效果<input id="reduce" type="checkbox"></label>
+    <p>左右键换章，R 隐藏工具，Esc 返回。<br>打开文章时，画面会停在这一刻。</p>
+    <button id="setupMute" class="textlink">开启声音</button>
+  </dialog>
+  <dialog id="index" class="sheet" aria-labelledby="indexTitle">
+    <button class="close" aria-label="关闭目录"><svg><use href="#close"/></svg></button>
+    <h2 id="indexTitle">目录</h2>
+    <nav aria-label="目录" id="list"></nav>
+    <a href="../" class="textlink"><svg><use href="#back"/></svg>回到草稿本</a>
+  </dialog>
+  <dialog id="paper" aria-labelledby="workName">
+    <button class="close" aria-label="收起信纸"><svg><use href="#close"/></svg></button>
+    <article>
+      <div id="meta"></div>
+      <h2 id="workName"></h2>
+      <div id="bodyText"></div>
+      <div class="colophon"><svg><use href="#sprig"/></svg></div>
+      <nav id="paperActions"></nav>
+    </article>
+  </dialog>
+  <dialog id="editor" aria-label="明信片"></dialog>
+  <noscript><p style="position:fixed;inset:0;padding:8vw;line-height:2;background:#211d16">可能存在的读者<br>请打开 JavaScript 体验五章。也可以直接读这些虚构示例。<br>
+    <a href="content/opening.txt">序信</a>　<a href="content/wrapper.txt">一张糖纸</a>　<a href="content/bicycle.txt">后座</a>　<a href="content/scales.txt">秤</a>　<a href="content/train.txt">慢车</a>　<a href="content/tide.txt">背面</a>　<a href="content/duet.txt">第四只手</a>　<a href="content/light.txt">小板凳</a>　<a href="content/letter.txt">信</a></p></noscript>
+</body>
+</html>

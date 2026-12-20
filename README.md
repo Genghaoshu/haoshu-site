@@ -9,6 +9,7 @@ Haoshu 的个人主页与交互数学实验。使用 HTML、CSS 和原生 JavaSc
 ## 页面和交互
 
 - `index.html` 和 `styles.css` 管理首页内容、项目入口与响应式布局。
+- [《可能存在的读者》](reader/) 是夹在草稿本里的五章交互文学。见[阅读方式、内容编辑与场景开发指南](reader/README.md)。
 - `notebook.js` 绘制随指针变化的实验插图，控制「随手翻一页」和笔记链接。[两列波](https://haoshu.dev/#half)、[一摞扑克牌](https://haoshu.dev/#deck)、[一千个点](https://haoshu.dev/#lottery) 各自关联一组可直接打开的实验参数。
 - `forest.js` 绘制细雨、萤火、雾气与点击水纹。可用左右按钮或触屏横滑切换场景，按钮聚焦时也可使用方向键。系统设置为减少动态效果时默认暂停。
 - `mist.js` 和 `mist.css` 负责「起雾」。按住鼠标或用手指在照片上写字，也可以用方向键和空格擦写。点「退雾」或按 Esc 返回原图。
